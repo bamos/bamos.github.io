@@ -17,15 +17,16 @@
   <meta name="description" content="{{ description | escape_once }}" />
   {% endif %}
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {% assign asset_version = site.time | date: '%s' %}
   {% if page.layout == 'index' %}
-  <script src="/js/home-view.js"></script>
+  <script src="/js/home-view.js?v={{ asset_version }}"></script>
   {% endif %}
 
   <link rel="alternate" type="application/rss+xml" href="/atom.xml" />
 
   {% include site-styles.html %}
   {% if page.layout == 'index' %}
-  <script type="module" src="/js/home-tabs.js"></script>
+  <script type="module" src="/js/home-tabs.js?v={{ asset_version }}"></script>
   <script type="module" src="/js/publication-abstracts.js"></script>
   {% endif %}
   <script src="/vendor/js/jquery.min.js"></script>
