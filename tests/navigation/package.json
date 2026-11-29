@@ -1,0 +1,7 @@
+{
+  "name": "homepage-layout-checks",
+  "private": true,
+  "type": "module",
+  "scripts": {"test": "node run.mjs"},
+  "devDependencies": {"playwright": "1.65.1"}
+}

@@ -58,7 +58,7 @@ and
 
 <h2 id="-publications"><i class="fa fa-chevron-right" style="font-size: 0.9em;"></i> Publications</h2>
 
-<a href="https://scholar.google.com/citations?user=d8gdZR4AAAAJ" target="_blank">Google Scholar</a>: 15.4k+ citations and an h-index of 48. <br>
+<span class="publication-metrics"><a href="https://scholar.google.com/citations?user=d8gdZR4AAAAJ" target="_blank">Google Scholar</a>: 15.4k+&nbsp;citations and an&nbsp;h-index&nbsp;of&nbsp;48.</span>
 <span class="publication-selection-note">Selected publications I am a primary author on are <span style='background-color: #ffffd0'>highlighted</span>.</span>
 
 <h2>2026</h2>
@@ -3584,4 +3584,4 @@ under a CC-BY license.
 
 </div>
 
-<p id="last-updated" style="font-size: 0.85em; color: #999;">Last updated on November 27, 2026.</p>
+<p id="last-updated" style="font-size: 0.85em; color: #999;">Last updated on November 29, 2026.</p>

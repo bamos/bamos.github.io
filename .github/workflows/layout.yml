@@ -1,0 +1,32 @@
+name: Homepage layout
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler: '2.5.23'
+          bundler-cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: tests/navigation/package-lock.json
+      - run: bundle exec jekyll build
+      - run: node --test tests/navigation.test.mjs tests/publications/geometry.test.mjs
+      - run: npm ci
+        working-directory: tests/navigation
+      - run: npx playwright install --with-deps chromium
+        working-directory: tests/navigation
+      - run: npm test && npm test -- --sweep
+        working-directory: tests/navigation

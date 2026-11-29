@@ -6,6 +6,7 @@ _posts/ideas
 /images/latex/
 
 bower_components
+node_modules/
 
 .jekyll-metadata
 .bundle

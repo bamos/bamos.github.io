@@ -1,0 +1,90 @@
+const frame = document.querySelector('iframe');
+const result = document.getElementById('result');
+const details = document.getElementById('details');
+const options = new URLSearchParams(location.search);
+const widths = options.has('sweep')
+    ? Array.from({length: 2241}, (_, i) => i + 320)
+    : [320, 390, 402, 430, 767, 768, 991, 992, 1024, 1099, 1100, 1199, 1200, 1224, 1225,
+        1279, 1280, 1440, 1920, 2560, 1279, 1200, 390];
+const sections = ['publications', 'code', 'talks'].filter(section =>
+    !options.has('section') || options.get('section') === section);
+const failures = [];
+let cases = 0;
+
+function settle() {
+    return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+}
+
+function check(condition, name) {
+    if (!condition) failures.push(name);
+}
+
+function words(element) {
+    const doc = element.ownerDocument;
+    const walker = doc.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const positions = [];
+    while (walker.nextNode()) {
+        for (const match of walker.currentNode.textContent.matchAll(/\S+/g)) {
+            if (!/[\p{L}\p{N}]/u.test(match[0])) continue;
+            const range = doc.createRange();
+            range.setStart(walker.currentNode, match.index);
+            range.setEnd(walker.currentNode, match.index + match[0].length);
+            positions.push({text: match[0], top: range.getBoundingClientRect().top});
+        }
+    }
+    return positions;
+}
+
+try {
+    for (const section of sections) {
+        await new Promise(resolve => {
+            frame.onload = resolve;
+            frame.src = '/fixture?section=' + section + '#' + section;
+        });
+        const win = frame.contentWindow;
+        const doc = frame.contentDocument;
+        await doc.fonts.ready;
+        const panel = doc.getElementById(section);
+        const anchor = panel.querySelectorAll('tr')[20];
+        for (const width of widths) {
+            frame.style.width = width + 'px';
+            await settle();
+            anchor.scrollIntoView({block: 'center'});
+            await settle();
+            const name = `${section} at ${width}px`;
+            const navbar = doc.querySelector('.navbar').getBoundingClientRect();
+            const nav = doc.querySelector('.home-navigation').getBoundingClientRect();
+            const bounds = panel.getBoundingClientRect();
+            check(nav.left >= 0 && nav.right <= win.innerWidth + 1, `${name}: navigation clipped horizontally`);
+            check(nav.top >= navbar.bottom - 1 && nav.bottom <= win.innerHeight + 1,
+                `${name}: navigation clipped vertically or covered by the header`);
+            check(doc.documentElement.scrollWidth <= win.innerWidth + 1, `${name}: horizontal page overflow`);
+            check(doc.querySelector('.home-tabs [aria-selected="true"]').id === 'tab-' + section,
+                `${name}: wrong tab selected`);
+            if (doc.querySelector('.home-sections').classList.contains('is-sidebar')) {
+                check(nav.right <= bounds.left - 16, `${name}: sidebar overlaps the content gutter`);
+            }
+            for (const tab of doc.querySelectorAll('.home-tabs a')) {
+                const box = tab.getBoundingClientRect();
+                check(box.left >= 0 && box.right <= win.innerWidth + 1, `${name}: ${tab.textContent} tab clipped`);
+                const hit = doc.elementFromPoint((box.left + box.right) / 2, (box.top + box.bottom) / 2);
+                check(tab.contains(hit), `${name}: ${tab.textContent} tab obscured`);
+            }
+            if (section === 'publications') {
+                const metrics = words(doc.querySelector('.publication-metrics'));
+                check(Math.abs(metrics.find(word => word.text === 'h-index').top - metrics.at(-1).top) < 1,
+                    `${name}: h-index value separated from its label`);
+                const note = words(doc.querySelector('.publication-selection-note'));
+                check(note.filter(word => Math.abs(word.top - note.at(-1).top) < 1).length > 1,
+                    `${name}: highlighted orphaned on its own line`);
+            }
+            cases++;
+            result.textContent = `${cases}/${widths.length * sections.length} cases checked — ${failures.length} failures`;
+        }
+    }
+} catch (error) {
+    failures.push(error.stack || String(error));
+}
+details.textContent = failures.join('\n') || 'Navigation stays visible, clickable, and clear of the content.';
+document.body.dataset.failures = String(failures.length);
+document.body.dataset.complete = 'true';

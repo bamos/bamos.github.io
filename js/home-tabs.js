@@ -13,7 +13,7 @@ function initHomeTabs() {
     const formalBio = document.getElementById('bio');
     const bioToggle = document.getElementById('bio-toggle');
     const lastUpdated = document.getElementById('last-updated');
-    const desktop = matchMedia('(min-width: 1100px)');
+    const desktop = matchMedia('(min-width: 1280px)');
     let view = {section: 'publications', formalBio: false};
     let sidebarFrame = 0;
 

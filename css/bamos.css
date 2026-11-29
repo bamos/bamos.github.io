@@ -296,7 +296,8 @@ html[data-home-formal="true"] #bio {
     display: none;
 }
 
-@media (max-width: 1099px) {
+/* The 1170px container needs room for the sidebar and its 24px content gap. */
+@media (max-width: 1279px) {
     .has-home-tabs .home-tabs-slot {
         position: sticky;
         top: var(--home-navbar-height, 66px);
@@ -306,7 +307,7 @@ html[data-home-formal="true"] #bio {
 
 }
 
-@media (min-width: 1100px) {
+@media (min-width: 1280px) {
     .home-sections.is-sidebar .home-navigation {
         position: fixed;
         top: calc(var(--home-navbar-height, 66px) + 24px);
@@ -402,6 +403,12 @@ html[data-home-formal="true"] #bio {
     outline-offset: -2px;
 }
 
+.publication-metrics,
+.publication-selection-note {
+    display: block;
+    text-wrap: balance;
+}
+
 .publication-selection-note {
     color: #767676;
 }
@@ -416,7 +423,7 @@ html[data-home-formal="true"] #bio {
     scroll-margin-top: calc(var(--home-navbar-height, 66px) + 24px);
 }
 
-@media (max-width: 1099px) {
+@media (max-width: 1279px) {
     .home-section,
     .home-section [id] {
         scroll-margin-top: calc(var(--home-navbar-height, 66px) + 74px);
