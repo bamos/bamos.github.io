@@ -78,14 +78,12 @@ function initHomeTabs() {
         scheduleSidebar();
     }
 
-    function activateSection(index, collapseActive = false) {
+    function activateSection(index) {
         userInteracted = true;
-        const section = index < 0 || (collapseActive && view.section === sectionIds[index])
-            ? null : sectionIds[index];
+        const section = sectionIds[index];
+        if (view.section === section) return;
         render({section, formalBio: view.formalBio});
-        if (section === null) {
-            window.scrollTo({top: 0});
-        } else if (panels[index].getBoundingClientRect().top < contentTop()) {
+        if (panels[index].getBoundingClientRect().top < contentTop()) {
             panels[index].scrollIntoView({block: 'start'});
         }
     }
@@ -122,7 +120,7 @@ function initHomeTabs() {
         tab.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            activateSection(index, true);
+            activateSection(index);
         });
         tab.addEventListener('keydown', event => {
             let next;
@@ -134,7 +132,7 @@ function initHomeTabs() {
             else if (event.key === ' ') next = index;
             else return;
             event.preventDefault();
-            activateSection(next, event.key === ' ');
+            activateSection(next);
             tabs[next].focus({preventScroll: true});
         });
     });
