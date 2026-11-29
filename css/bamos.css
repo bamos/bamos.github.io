@@ -690,15 +690,21 @@ a:has(> .publicationImg):focus {
 }
 
 .index-profile-img.is-formal {
-    display: none;
     object-fit: contain;
 }
 
-html[data-home-formal="true"] .index-profile-img:not(.is-formal) {
+.index-profile-link {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.index-profile-link.is-formal,
+html[data-home-formal="true"] .index-profile-link:not(.is-formal) {
     display: none;
 }
 
-html[data-home-formal="true"] .index-profile-img.is-formal {
+html[data-home-formal="true"] .index-profile-link.is-formal {
     display: block;
 }
 
@@ -708,6 +714,8 @@ html[data-home-formal="true"] .index-profile-photo {
 
 .bio-toggle-icon {
     position: absolute;
+    padding: 0;
+    cursor: pointer;
     left: 8px;
     bottom: 8px;
     display: flex;
@@ -735,11 +743,12 @@ html[data-home-formal="true"] .bio-toggle-icon {
     color: #fff;
 }
 
-.index-profile-photo:focus {
+.index-profile-link:focus,
+.bio-toggle-icon:focus {
     outline: none;
 }
 
-.index-profile-photo:focus-visible {
+.bio-toggle-icon:focus-visible {
     outline: 2px solid var(--navbar-text-color);
-    outline-offset: 4px;
+    outline-offset: 2px;
 }
