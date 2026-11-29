@@ -12,6 +12,12 @@ It also checks that the h-index value and "highlighted" do not end up alone on a
 line, that the notes use one line when space allows, and that focusing a section
 does not draw a box around its content.
 
+The checks also cover the shared Presentations content, its fallback link,
+legacy incoming links, and tab, biography, and year interactions that leave the
+URL unchanged. A reload must reset the section and biography to their defaults.
+The review server supplies a presentation fixture so these checks do not need
+the separate presentations repository or its deployed website.
+
 Open <http://127.0.0.1:4004/?sweep=1> to check every whole-pixel width from 320 to
 2560px in all three sections. Inspect the layout visually too; measurements
 cannot judge line breaks or appearance.
@@ -33,7 +39,3 @@ npm test -- --sweep
 
 Use `BROWSER_CHANNEL=chrome npm test` to use an installed Chrome instead of the
 downloaded browser. Stop the manual review server before running the headless check.
-
-The checks also cover the shared Presentations content and its fallback link.
-The review server supplies a presentation fixture so these checks do not need
-the separate presentations repository or its deployed website.

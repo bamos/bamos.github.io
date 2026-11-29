@@ -16,8 +16,8 @@
         };
     }
 
-    function formatViewHash(section, formalBio) {
-        return '#' + (section || 'collapsed') + (formalBio ? '+formal' : '');
+    function getInitialView(hash, navigationType) {
+        return parseViewHash(navigationType === 'reload' ? '' : hash);
     }
 
     function applyView(view) {
@@ -25,6 +25,9 @@
         document.documentElement.dataset.homeFormal = String(view.formalBio);
     }
 
-    globalThis.homeView = {sectionIds, parseViewHash, formatViewHash, applyView};
-    if (typeof document !== 'undefined') applyView(parseViewHash(location.hash));
+    const navigationType = typeof performance === 'undefined' ? undefined
+        : performance.getEntriesByType('navigation')[0]?.type;
+    const initialView = getInitialView(typeof location === 'undefined' ? '' : location.hash, navigationType);
+    globalThis.homeView = {sectionIds, parseViewHash, getInitialView, initialView, applyView};
+    if (typeof document !== 'undefined') applyView(initialView);
 })();

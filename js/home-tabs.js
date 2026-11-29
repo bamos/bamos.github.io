@@ -1,4 +1,4 @@
-const {sectionIds, parseViewHash, formatViewHash, applyView} = globalThis.homeView;
+const {sectionIds, parseViewHash, initialView, applyView} = globalThis.homeView;
 
 // Ordinary section links remain usable without the interactive tab controls.
 function initHomeTabs() {
@@ -16,6 +16,7 @@ function initHomeTabs() {
     const desktop = matchMedia('(min-width: 1280px)');
     let view = {section: 'publications', formalBio: false};
     let sidebarFrame = 0;
+    let userInteracted = false;
 
     tabs.forEach((tab, index) => {
         tab.setAttribute('role', 'tab');
@@ -41,8 +42,8 @@ function initHomeTabs() {
         link.addEventListener('click', event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
-            writeHash(link.getAttribute('href'));
-            restoreLocation(true);
+            userInteracted = true;
+            scrollToTarget(heading);
         });
         yearNav.append(link);
         return link;
@@ -53,10 +54,8 @@ function initHomeTabs() {
         return (navbar?.offsetHeight || 0) + (desktop.matches ? 0 : slot.offsetHeight) + 24;
     }
 
-    function writeHash(hash) {
-        if (location.hash !== hash) {
-            history.pushState(null, '', location.pathname + location.search + hash);
-        }
+    function clearLinkHash() {
+        if (location.hash) history.replaceState(null, '', location.pathname + location.search);
     }
 
     function render(next) {
@@ -66,7 +65,6 @@ function initHomeTabs() {
         tabs.forEach((tab, i) => {
             tab.setAttribute('aria-selected', String(i === index));
             tab.tabIndex = i === Math.max(0, index) ? 0 : -1;
-            tab.href = formatViewHash(sectionIds[i], view.formalBio);
             panels[i].hidden = i !== index;
         });
         sections.dataset.section = view.section || 'collapsed';
@@ -75,16 +73,16 @@ function initHomeTabs() {
         bioToggle.setAttribute('aria-checked', String(view.formalBio));
         lastUpdated.hidden = view.section === null;
         yearLinks.forEach((link, i) => {
-            link.href = '#' + years[i].id + (view.formalBio ? '+formal' : '');
+            link.href = '#' + years[i].id;
         });
         scheduleSidebar();
     }
 
     function activateSection(index, collapseActive = false) {
+        userInteracted = true;
         const section = index < 0 || (collapseActive && view.section === sectionIds[index])
             ? null : sectionIds[index];
         render({section, formalBio: view.formalBio});
-        writeHash(formatViewHash(view.section, view.formalBio));
         if (section === null) {
             window.scrollTo({top: 0});
         } else if (panels[index].getBoundingClientRect().top < contentTop()) {
@@ -92,8 +90,7 @@ function initHomeTabs() {
         }
     }
 
-    function restoreLocation(scrollToAnchor) {
-        const next = parseViewHash(location.hash);
+    function restoreView(next, scrollToAnchor) {
         const target = next.anchor ? document.getElementById(next.anchor) : null;
         const panel = target?.closest('.home-section');
         if (panel) next.section = panel.id;
@@ -106,7 +103,10 @@ function initHomeTabs() {
                 ?.setAttribute('aria-expanded', 'true');
         }
         if (!scrollToAnchor || !panel) return;
-        const scrollTarget = target === panel.firstElementChild ? panel : target;
+        scrollToTarget(target === panel.firstElementChild ? panel : target);
+    }
+
+    function scrollToTarget(scrollTarget) {
         requestAnimationFrame(() => {
             if (years.includes(scrollTarget)) {
                 const top = scrollTarget.getBoundingClientRect().top + window.scrollY;
@@ -139,8 +139,8 @@ function initHomeTabs() {
         });
     });
     bioToggle.addEventListener('click', () => {
+        userInteracted = true;
         render({section: view.section, formalBio: !view.formalBio});
-        writeHash(formatViewHash(view.section, view.formalBio));
     });
 
     function scheduleSidebar() {
@@ -178,31 +178,23 @@ function initHomeTabs() {
     new ResizeObserver(updateNavbarHeight).observe(slot);
     window.addEventListener('scroll', scheduleSidebar, {passive: true});
     window.addEventListener('resize', scheduleSidebar);
-    let historyNavigation = false;
-    window.addEventListener('popstate', () => {
-        historyNavigation = true;
-        restoreLocation(false);
-    });
     window.addEventListener('hashchange', () => {
-        restoreLocation(!historyNavigation);
-        historyNavigation = false;
+        if (!location.hash) return;
+        userInteracted = true;
+        const linkedView = parseViewHash(location.hash);
+        clearLinkHash();
+        restoreView(linkedView, true);
     });
     updateNavbarHeight();
 
-    const renamedHash = location.hash.split('+')
-        .map(part => part === '#bio' ? '#formal' : part === 'bio' ? 'formal' : part).join('+');
-    if (renamedHash !== location.hash) {
-        history.replaceState(null, '', location.pathname + location.search + renamedHash);
-    }
-
-    // Refresh and history navigation retain the browser's saved scroll position.
+    // Incoming links select a view once. Subsequent choices live only in memory.
+    clearLinkHash();
     const navigationType = performance.getEntriesByType('navigation')[0]?.type;
     const scrollOnLoad = navigationType !== 'reload' && navigationType !== 'back_forward';
-    restoreLocation(scrollOnLoad);
-    const initialHash = location.hash;
-    if (initialHash && scrollOnLoad) {
+    restoreView(initialView, scrollOnLoad);
+    if (initialView.anchor && scrollOnLoad) {
         const alignInitialHash = () => document.fonts.ready.then(() => {
-            if (location.hash === initialHash) restoreLocation(true);
+            if (!userInteracted) restoreView(initialView, true);
         });
         if (document.readyState === 'complete') alignInitialHash();
         else window.addEventListener('load', alignInitialHash, {once: true});

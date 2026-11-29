@@ -4,16 +4,15 @@ import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 import '../js/home-view.js';
 
-const {parseViewHash, formatViewHash} = globalThis.homeView;
+const {parseViewHash, getInitialView} = globalThis.homeView;
 
-test('section and biography choices survive a shared URL', () => {
+test('incoming section links can still open a view', () => {
     for (const [section, fragment] of [
         ['publications', '#publications'], ['code', '#code'],
         ['presentations', '#presentations'], [null, '#collapsed'],
     ]) {
         for (const formalBio of [false, true]) {
             const hash = fragment + (formalBio ? '+formal' : '');
-            assert.equal(formatViewHash(section, formalBio), hash);
             const parsed = parseViewHash(hash);
             assert.equal(parsed.section, section);
             assert.equal(parsed.formalBio, formalBio);
@@ -29,12 +28,27 @@ test('the default page opens Publications, and #formal independently enables its
     assert.equal(parseViewHash('#code+bio').formalBio, true);
 });
 
-test('year, publication, and legacy heading links keep their original anchors', () => {
-    for (const anchor of ['publications-2021', 'tr-amos2021modelbased', '-presentations']) {
+test('year and publication links keep their original anchors', () => {
+    for (const anchor of ['publications-2021', 'tr-amos2021modelbased']) {
         const parsed = parseViewHash('#' + anchor + '+formal');
         assert.equal(parsed.anchor, anchor);
         assert.equal(parsed.formalBio, true);
     }
+});
+
+test('older Talks links open Presentations', () => {
+    for (const hash of ['#talks', '#-talks', '#talks+formal']) {
+        assert.equal(parseViewHash(hash).section, 'presentations');
+    }
+    assert.equal(parseViewHash('#-talks').anchor, '-presentations');
+});
+
+test('refresh resets to the default section and biography', () => {
+    for (const hash of ['', '#presentations+formal', '#code+bio', '#collapsed']) {
+        assert.deepEqual(getInitialView(hash, 'reload'),
+            {section:'publications', formalBio:false, anchor:''});
+    }
+    assert.equal(getInitialView('#presentations', 'navigate').section, 'presentations');
 });
 
 test('encoded and malformed fragments do not break navigation', () => {
@@ -45,9 +59,9 @@ test('encoded and malformed fragments do not break navigation', () => {
 test('the initial view is applied before the interactive module or page content loads', () => {
     const bootstrap = readFileSync(new URL('../js/home-view.js', import.meta.url), 'utf8');
     for (const [hash, section, formal] of [
-        ['#presentations', 'presentations', 'false'], ['#presentations+formal', 'presentations', 'true'],
+        ['#presentations', 'presentations', 'false'], ['#talks+formal', 'presentations', 'true'],
         ['#code+bio', 'code', 'true'], ['#collapsed+formal', 'collapsed', 'true'],
-        ['#-presentations+formal', 'presentations', 'true'], ['', 'publications', 'false'],
+        ['#-talks+formal', 'presentations', 'true'], ['', 'publications', 'false'],
     ]) {
         const dataset = {};
         vm.runInNewContext(bootstrap, {

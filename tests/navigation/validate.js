@@ -32,6 +32,40 @@ async function openFixture(hash, query = '') {
     return {win, doc};
 }
 
+async function checkMemoryState() {
+    let {win, doc} = await openFixture('#publications');
+    const url = win.location.href;
+    const historyLength = win.history.length;
+    doc.getElementById('tab-code').click();
+    doc.getElementById('bio-toggle').click();
+    check(doc.documentElement.dataset.homeSection === 'code', 'state: Code did not open');
+    check(doc.documentElement.dataset.homeFormal === 'true', 'state: formal biography did not open');
+    doc.getElementById('tab-presentations').click();
+    check(doc.documentElement.dataset.homeSection === 'presentations', 'state: Presentations did not open');
+    doc.getElementById('tab-publications').click();
+    doc.querySelector('.home-publication-years a').click();
+    check(win.location.href === url && win.history.length === historyLength,
+        'state: tab, biography, or year interaction changed the URL or history');
+    doc.getElementById('tab-code').click();
+    await new Promise(resolve => { frame.onload = resolve; win.location.reload(); });
+    win = frame.contentWindow;
+    doc = frame.contentDocument;
+    check(doc.documentElement.dataset.homeSection === 'publications' &&
+        doc.documentElement.dataset.homeFormal === 'false', 'state: refresh did not reset the view');
+    check(win.location.hash === '', 'state: a fragment remained after refresh');
+
+    ({win, doc} = await openFixture('#talks+formal', '?legacy=1'));
+    check(doc.documentElement.dataset.homeSection === 'presentations' &&
+        doc.documentElement.dataset.homeFormal === 'true' && win.location.hash === '',
+        'state: legacy incoming link did not open once and clear its hash');
+
+    ({win, doc} = await openFixture('#presentations', '?missingPresentations=1'));
+    const fallback = doc.querySelector('#presentation-content > p > a');
+    check(fallback?.getAttribute('href') === '/presentations/list.html' &&
+        !doc.querySelector('#presentation-content[aria-busy]'),
+        'presentations: failed load has no usable standalone-list link');
+}
+
 async function checkPresentations(win, doc) {
     const response = await fetch('/presentations/list.html');
     const source = new DOMParser().parseFromString(await response.text(), 'text/html');
@@ -71,6 +105,7 @@ function words(element) {
 }
 
 try {
+    await checkMemoryState();
     for (const section of sections) {
         const {win, doc} = await openFixture('#' + section, '?section=' + section);
         const panel = doc.getElementById(section);

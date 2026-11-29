@@ -19,6 +19,12 @@ repository owns its titles, years, links, and markup. The CV keeps the chronolog
 talk and venue history for its PDF. For local previews, serve a presentations
 build at `/presentations/` on the same origin as this site.
 
+Tab, biography, and publication-year interactions keep their state in memory.
+Refreshing resets to Publications and the informal biography. Incoming section
+links (including older `#talks` links) still open the requested view once, then
+the hash is removed. `/presentations/` uses this entry point to open the
+Presentations tab without leaving view settings in the address.
+
 # w3c compliance continuous integration
 Travis CI builds the static website with Jekyll and uses
 [validate.rb](validate.rb) to check content for w3c compliance.
