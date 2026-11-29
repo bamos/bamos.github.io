@@ -1,6 +1,7 @@
 :root {
     --publication-image-side-clearance: 28px;
     --publication-image-bottom-clearance: 12px;
+    --navbar-background-color: #e9eee4;
     --navbar-text-color: #3d4c38;
     --navbar-hover-text-color: #526749;
     --link-color: #207447;
@@ -11,8 +12,8 @@
     --navigation-muted-color: #63715b;
     --navigation-hover-color: #b8c3b3;
     --navigation-focus-color: #edf2e8;
-    --text-selection-background: #cbdcbd;
-    --text-selection-color: #20331f;
+    --text-selection-background: var(--navbar-background-color);
+    --text-selection-color: var(--navbar-text-color);
 }
 
 ::selection {
@@ -55,7 +56,7 @@ a:focus:not(:hover) {
 }
 
 .navbar-default {
-    background-color: #e9eee4;
+    background-color: var(--navbar-background-color);
     border-color: #b8c3b3;
 }
 
