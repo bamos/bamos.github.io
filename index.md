@@ -58,8 +58,8 @@ and
 
 <h2 id="-publications"><i class="fa fa-chevron-right" style="font-size: 0.9em;"></i> Publications</h2>
 
-<span class="publication-metrics"><a href="https://scholar.google.com/citations?user=d8gdZR4AAAAJ" target="_blank">Google Scholar</a>: 15.4k+&nbsp;citations and an&nbsp;h-index&nbsp;of&nbsp;48.</span>
-<span class="publication-selection-note">Selected publications I am a primary author on are <span style='background-color: #ffffd0'>highlighted</span>.</span>
+<span class="publication-metrics"><a href="https://scholar.google.com/citations?user=d8gdZR4AAAAJ" target="_blank">Google Scholar</a>: 15.4k+ citations and an h-index of&nbsp;48.</span>
+<span class="publication-selection-note">Selected publications I am a primary author on are&nbsp;<span style='background-color: #ffffd0'>highlighted</span>.</span>
 
 <h2>2026</h2>
 <table class="table table-hover">

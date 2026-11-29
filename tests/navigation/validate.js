@@ -45,6 +45,8 @@ try {
         const doc = frame.contentDocument;
         await doc.fonts.ready;
         const panel = doc.getElementById(section);
+        panel.focus({preventScroll: true});
+        check(win.getComputedStyle(panel).outlineStyle === 'none', `${section}: section focus draws a box around the content`);
         const anchor = panel.querySelectorAll('tr')[20];
         for (const width of widths) {
             frame.style.width = width + 'px';
@@ -72,11 +74,15 @@ try {
             }
             if (section === 'publications') {
                 const metrics = words(doc.querySelector('.publication-metrics'));
-                check(Math.abs(metrics.find(word => word.text === 'h-index').top - metrics.at(-1).top) < 1,
-                    `${name}: h-index value separated from its label`);
+                check(Math.abs(metrics.at(-2).top - metrics.at(-1).top) < 1,
+                    `${name}: h-index value orphaned on its own line`);
                 const note = words(doc.querySelector('.publication-selection-note'));
                 check(note.filter(word => Math.abs(word.top - note.at(-1).top) < 1).length > 1,
                     `${name}: highlighted orphaned on its own line`);
+                if (width >= 1280) {
+                    check(Math.abs(metrics[0].top - note.at(-1).top) < 1,
+                        `${name}: publication notes have an unnecessary line break`);
+                }
             }
             cases++;
             result.textContent = `${cases}/${widths.length * sections.length} cases checked — ${failures.length} failures`;

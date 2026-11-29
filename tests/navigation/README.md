@@ -8,8 +8,9 @@ The default run checks all three sections at phone, tablet, and desktop widths,
 including both sides of the container and navigation breakpoints, and resizing
 back down to a phone. It checks that every tab stays visible and clickable,
 the sidebar leaves room beside the content, and the page does not overflow.
-It also checks that the h-index value stays with its label and that "highlighted"
-does not end up alone on a line.
+It also checks that the h-index value and "highlighted" do not end up alone on a
+line, that the notes use one line when space allows, and that focusing a section
+does not draw a box around its content.
 
 Open <http://127.0.0.1:4004/?sweep=1> to check every whole-pixel width from 320 to
 2560px in all three sections. Inspect the layout visually too; measurements
