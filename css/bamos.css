@@ -1,8 +1,8 @@
 :root {
     --publication-image-side-clearance: 28px;
     --publication-image-bottom-clearance: 12px;
-    --navbar-text-color: #264653;
-    --navbar-hover-text-color: #1c5262;
+    --navbar-text-color: #3d4c38;
+    --navbar-hover-text-color: #526749;
     --link-hover-color: #1c5262;
 }
 
@@ -41,8 +41,8 @@ a:focus:not(:hover) {
 }
 
 .navbar-default {
-    background-color: #ecf6fe;
-    border-color: var(--navbar-text-color);
+    background-color: #e9eee4;
+    border-color: #b8c3b3;
 }
 
 .navbar-default .navbar-nav > li > a {
