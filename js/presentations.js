@@ -15,11 +15,12 @@ if (container) {
             throw new Error('Presentation list missing');
         }
         container.replaceChildren(document.importNode(content, true));
-        document.dispatchEvent(new Event('presentations:loaded'));
     } catch {
         // Keep the ordinary link to the standalone list if the request fails.
     } finally {
         clearTimeout(timeout);
         container.removeAttribute('aria-busy');
+        container.dataset.ready = 'true';
+        document.dispatchEvent(new Event('presentations:ready'));
     }
 }

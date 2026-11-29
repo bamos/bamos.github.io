@@ -15,6 +15,8 @@ does not draw a box around its content.
 The checks also cover the shared Presentations content, its fallback link,
 legacy incoming links, and tab, biography, and year interactions that leave the
 URL unchanged. A reload must reset the section and biography to their defaults.
+Incoming Presentations links also wait for the list and initial scroll before
+showing the page, checked on phone and desktop widths with a delayed list response.
 The review server supplies a presentation fixture so these checks do not need
 the separate presentations repository or its deployed website.
 

@@ -1,4 +1,4 @@
-const {sectionIds, parseViewHash, initialView, applyView} = globalThis.homeView;
+const {sectionIds, parseViewHash, initialView, applyView, revealInitialView} = globalThis.homeView;
 
 // Ordinary section links remain usable without the interactive tab controls.
 function initHomeTabs() {
@@ -101,11 +101,11 @@ function initHomeTabs() {
                 ?.setAttribute('aria-expanded', 'true');
         }
         if (!scrollToAnchor || !panel) return;
-        scrollToTarget(target === panel.firstElementChild ? panel : target);
+        return scrollToTarget(target === panel.firstElementChild ? panel : target);
     }
 
     function scrollToTarget(scrollTarget) {
-        requestAnimationFrame(() => {
+        return new Promise(resolve => requestAnimationFrame(() => {
             if (years.includes(scrollTarget)) {
                 const top = scrollTarget.getBoundingClientRect().top + window.scrollY;
                 const padding = parseFloat(getComputedStyle(scrollTarget).paddingTop);
@@ -113,7 +113,9 @@ function initHomeTabs() {
             } else {
                 scrollTarget.scrollIntoView({block: 'start'});
             }
-        });
+            scheduleSidebar();
+            resolve();
+        }));
     }
 
     tabs.forEach((tab, index) => {
@@ -189,14 +191,24 @@ function initHomeTabs() {
     clearLinkHash();
     const navigationType = performance.getEntriesByType('navigation')[0]?.type;
     const scrollOnLoad = navigationType !== 'reload' && navigationType !== 'back_forward';
-    restoreView(initialView, scrollOnLoad);
+    restoreView(initialView, false);
     if (initialView.anchor && scrollOnLoad) {
-        const alignInitialHash = () => document.fonts.ready.then(() => {
-            if (!userInteracted) restoreView(initialView, true);
+        const presentationContent = document.getElementById('presentation-content');
+        const presentationsReady = initialView.section === 'presentations' &&
+            presentationContent && !presentationContent.dataset.ready
+            ? new Promise(resolve => document.addEventListener('presentations:ready', resolve, {once: true}))
+            : Promise.resolve();
+        // Wait for layout-affecting content, not unrelated images or analytics.
+        Promise.all([document.fonts.ready, presentationsReady]).then(async () => {
+            if (!userInteracted && document.documentElement.hasAttribute('data-home-pending')) {
+                await restoreView(initialView, true);
+                // Let the sticky tabs/sidebar settle before the first visible frame.
+                await new Promise(requestAnimationFrame);
+            }
+            revealInitialView();
         });
-        if (document.readyState === 'complete') alignInitialHash();
-        else window.addEventListener('load', alignInitialHash, {once: true});
-        document.addEventListener('presentations:loaded', alignInitialHash, {once: true});
+    } else {
+        revealInitialView();
     }
 }
 

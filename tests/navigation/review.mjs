@@ -34,6 +34,7 @@ export const server = http.createServer(async (req, res) => {
             body = await readFile(new URL('./validate.js', import.meta.url));
         } else if (url.pathname === '/presentations/list.html') {
             type = 'text/html';
+            if (url.searchParams.has('delay')) await new Promise(resolve => setTimeout(resolve, 250));
             body = presentationsFixture;
         } else {
             const target = path.resolve(site, '.' + decodeURIComponent(
@@ -43,6 +44,28 @@ export const server = http.createServer(async (req, res) => {
             if (url.pathname === '/fixture' && url.searchParams.has('missingPresentations')) {
                 body = body.toString().replace('data-source="/presentations/list.html"',
                     'data-source="/missing-presentations.html"');
+            }
+            if (url.pathname === '/fixture' && url.searchParams.has('initialPaint')) {
+                body = body.toString()
+                    .replace('data-source="/presentations/list.html"',
+                        'data-source="/presentations/list.html?delay=1"')
+                    .replace('<head>', `<head><script>
+                        requestAnimationFrame(function sample() {
+                            const content = document.querySelector('body > .container');
+                            const panel = document.getElementById('presentations');
+                            if (!content || !panel || getComputedStyle(content).visibility === 'hidden') {
+                                requestAnimationFrame(sample);
+                                return;
+                            }
+                            const root = document.documentElement;
+                            const navbar = document.querySelector('.navbar');
+                            const slot = document.querySelector('.home-tabs-slot');
+                            const expectedTop = navbar.offsetHeight +
+                                (innerWidth < 1280 ? slot.offsetHeight : 0) + 24;
+                            root.dataset.firstVisibleOffset = panel.getBoundingClientRect().top - expectedTop;
+                            root.dataset.firstVisibleLoaded = String(!!panel.querySelector('[data-presentation-list]'));
+                        });
+                    </script>`);
             }
             type = types[path.extname(target)] || 'application/octet-stream';
         }

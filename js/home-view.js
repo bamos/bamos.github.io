@@ -28,6 +28,18 @@
     const navigationType = typeof performance === 'undefined' ? undefined
         : performance.getEntriesByType('navigation')[0]?.type;
     const initialView = getInitialView(typeof location === 'undefined' ? '' : location.hash, navigationType);
-    globalThis.homeView = {sectionIds, parseViewHash, getInitialView, initialView, applyView};
-    if (typeof document !== 'undefined') applyView(initialView);
+    let revealTimeout;
+    function revealInitialView() {
+        clearTimeout(revealTimeout);
+        delete document.documentElement.dataset.homePending;
+    }
+    globalThis.homeView = {sectionIds, parseViewHash, getInitialView, initialView, applyView, revealInitialView};
+    if (typeof document !== 'undefined') {
+        applyView(initialView);
+        if (initialView.anchor && navigationType !== 'back_forward') {
+            document.documentElement.dataset.homePending = '';
+            // A failed script or stalled request must not leave the page hidden.
+            revealTimeout = setTimeout(revealInitialView, 5000);
+        }
+    }
 })();

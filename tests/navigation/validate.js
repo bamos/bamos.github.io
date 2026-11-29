@@ -28,7 +28,9 @@ async function openFixture(hash, query = '') {
     const doc = frame.contentDocument;
     await doc.fonts.ready;
     const deadline = Date.now() + 15000;
-    while (doc.querySelector('#presentation-content[aria-busy]') && Date.now() < deadline) await settle();
+    while ((doc.querySelector('#presentation-content[aria-busy]') ||
+        doc.documentElement.hasAttribute('data-home-pending')) && Date.now() < deadline) await settle();
+    await settle();
     return {win, doc};
 }
 
@@ -105,6 +107,15 @@ function words(element) {
 }
 
 try {
+    for (const width of [390, 1440]) {
+        frame.style.width = width + 'px';
+        const {win, doc} = await openFixture('#presentations', '?initialPaint=' + width);
+        check(Math.abs(Number(doc.documentElement.dataset.firstVisibleOffset)) <= 1,
+            `initial paint at ${width}px: homepage appeared before scrolling to Presentations`);
+        check(doc.documentElement.dataset.firstVisibleLoaded === 'true',
+            `initial paint at ${width}px: Presentations appeared before its list loaded`);
+        check(win.location.hash === '', `initial paint at ${width}px: URL fragment remained`);
+    }
     await checkMemoryState();
     for (const section of sections) {
         const {win, doc} = await openFixture('#' + section, '?section=' + section);

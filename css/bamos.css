@@ -260,6 +260,11 @@ img {
     }
 }
 
+/* Reveal incoming section links only after their initial scroll is in place. */
+html[data-home-pending] body > .container {
+    visibility: hidden;
+}
+
 /* The head script selects the URL's view before any content is painted. */
 html[data-home-section="publications"] .home-section:not(#publications),
 html[data-home-section="code"] .home-section:not(#code),

@@ -66,7 +66,28 @@ test('the initial view is applied before the interactive module or page content 
         const dataset = {};
         vm.runInNewContext(bootstrap, {
             document: {documentElement: {dataset}}, location: {hash},
+            setTimeout() {}, clearTimeout() {},
         });
-        assert.deepEqual(dataset, {homeSection: section, homeFormal: formal});
+        assert.equal(dataset.homeSection, section);
+        assert.equal(dataset.homeFormal, formal);
+    }
+});
+
+test('incoming anchors stay hidden until positioned, with a fallback if navigation code fails', () => {
+    const bootstrap = readFileSync(new URL('../js/home-view.js', import.meta.url), 'utf8');
+    for (const navigationType of ['navigate', 'reload', 'back_forward']) {
+        const dataset = {};
+        let fallback;
+        const context = {
+            document: {documentElement: {dataset}}, location: {hash: '#presentations'},
+            performance: {getEntriesByType: () => [{type: navigationType}]},
+            setTimeout(callback) { fallback = callback; }, clearTimeout() {},
+        };
+        vm.runInNewContext(bootstrap, context);
+        assert.equal('homePending' in dataset, navigationType === 'navigate');
+        if (fallback) {
+            fallback();
+            assert.equal('homePending' in dataset, false);
+        }
     }
 });
