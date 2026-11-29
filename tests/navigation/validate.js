@@ -6,7 +6,7 @@ const widths = options.has('sweep')
     ? Array.from({length: 2241}, (_, i) => i + 320)
     : [320, 390, 402, 430, 767, 768, 991, 992, 1024, 1099, 1100, 1199, 1200, 1224, 1225,
         1279, 1280, 1440, 1920, 2560, 1279, 1200, 390];
-const sections = ['publications', 'code', 'talks'].filter(section =>
+const sections = ['publications', 'code', 'presentations'].filter(section =>
     !options.has('section') || options.get('section') === section);
 const failures = [];
 let cases = 0;
@@ -17,6 +17,41 @@ function settle() {
 
 function check(condition, name) {
     if (!condition) failures.push(name);
+}
+
+async function openFixture(hash, query = '') {
+    await new Promise(resolve => {
+        frame.onload = resolve;
+        frame.src = '/fixture' + query + hash;
+    });
+    const win = frame.contentWindow;
+    const doc = frame.contentDocument;
+    await doc.fonts.ready;
+    const deadline = Date.now() + 15000;
+    while (doc.querySelector('#presentation-content[aria-busy]') && Date.now() < deadline) await settle();
+    return {win, doc};
+}
+
+async function checkPresentations(win, doc) {
+    const response = await fetch('/presentations/list.html');
+    const source = new DOMParser().parseFromString(await response.text(), 'text/html');
+    const imported = doc.querySelector('#presentation-content [data-presentation-content]');
+    check(imported?.isEqualNode(source.querySelector('[data-presentation-content]')),
+        'presentations: shared content changed during import');
+    check(!doc.querySelector('.talks-view-toggle') && !doc.querySelector('#talk-venues'),
+        'presentations: old toggle or venue list remains');
+    const list = imported.querySelector('ol[data-presentation-list]');
+    const codeList = doc.querySelector('#code ol');
+    check(list && codeList && !doc.querySelector('#code table'),
+        'presentations: ordered-list format differs from Code');
+    const presentationStyle = win.getComputedStyle(list);
+    const codeStyle = win.getComputedStyle(codeList);
+    check(presentationStyle.padding === codeStyle.padding &&
+        presentationStyle.listStyleType === codeStyle.listStyleType &&
+        win.getComputedStyle(list.querySelector('li')).paddingTop === '0px',
+        'presentations: numbering spacing or alignment differs from Code');
+    check(win.getComputedStyle(imported.querySelector('.cvdate')).float === 'right',
+        'presentations: years are not right-aligned');
 }
 
 function words(element) {
@@ -37,17 +72,12 @@ function words(element) {
 
 try {
     for (const section of sections) {
-        await new Promise(resolve => {
-            frame.onload = resolve;
-            frame.src = '/fixture?section=' + section + '#' + section;
-        });
-        const win = frame.contentWindow;
-        const doc = frame.contentDocument;
-        await doc.fonts.ready;
+        const {win, doc} = await openFixture('#' + section, '?section=' + section);
         const panel = doc.getElementById(section);
+        if (section === 'presentations') await checkPresentations(win, doc);
         panel.focus({preventScroll: true});
         check(win.getComputedStyle(panel).outlineStyle === 'none', `${section}: section focus draws a box around the content`);
-        const anchor = panel.querySelectorAll(section === 'code' ? 'ol li' : 'tr')[20];
+        const anchor = panel.querySelectorAll(section === 'publications' ? 'tr' : 'ol li')[20];
         for (const width of widths) {
             frame.style.width = width + 'px';
             await settle();

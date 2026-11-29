@@ -9,6 +9,13 @@ const types = {'.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
     '.png': 'image/png', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml',
     '.woff': 'font/woff', '.woff2': 'font/woff2'};
 
+// The production list is built in the separate presentations repository.
+const presentationsFixture = `<div data-presentation-content>
+    <p>Presentation list fixture.</p><ol data-presentation-list>
+    ${Array.from({length:40}, (_, i) => `<li><span class="cvdate">${2026 - Math.floor(i / 5)}</span>
+        <a href="/presentations/example-${i}.html" target="_blank">Presentation ${i + 1}</a></li>`).join('\n')}
+    </ol></div>`;
+
 export const server = http.createServer(async (req, res) => {
     try {
         const url = new URL(req.url, 'http://localhost');
@@ -25,11 +32,18 @@ export const server = http.createServer(async (req, res) => {
         } else if (url.pathname === '/validate.js') {
             type = 'text/javascript';
             body = await readFile(new URL('./validate.js', import.meta.url));
+        } else if (url.pathname === '/presentations/list.html') {
+            type = 'text/html';
+            body = presentationsFixture;
         } else {
             const target = path.resolve(site, '.' + decodeURIComponent(
                 url.pathname === '/fixture' ? '/index.html' : url.pathname));
             if (!target.startsWith(site)) throw new Error('Not found');
             body = await readFile(target);
+            if (url.pathname === '/fixture' && url.searchParams.has('missingPresentations')) {
+                body = body.toString().replace('data-source="/presentations/list.html"',
+                    'data-source="/missing-presentations.html"');
+            }
             type = types[path.extname(target)] || 'application/octet-stream';
         }
         res.writeHead(200, {'Content-Type': type, 'Cache-Control': 'no-store'});

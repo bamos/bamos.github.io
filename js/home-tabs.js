@@ -1,6 +1,6 @@
 const {sectionIds, parseViewHash, formatViewHash, applyView} = globalThis.homeView;
 
-// All section content stays in the HTML, with ordinary jump links without JavaScript.
+// Ordinary section links remain usable without the interactive tab controls.
 function initHomeTabs() {
     const tablist = document.querySelector('.home-tabs');
     if (!tablist) return;
@@ -171,9 +171,11 @@ function initHomeTabs() {
 
     function updateNavbarHeight() {
         document.documentElement.style.setProperty('--home-navbar-height', (navbar?.offsetHeight || 0) + 'px');
+        document.documentElement.style.setProperty('--home-tabs-height', slot.offsetHeight + 'px');
         scheduleSidebar();
     }
     if (navbar) new ResizeObserver(updateNavbarHeight).observe(navbar);
+    new ResizeObserver(updateNavbarHeight).observe(slot);
     window.addEventListener('scroll', scheduleSidebar, {passive: true});
     window.addEventListener('resize', scheduleSidebar);
     let historyNavigation = false;
@@ -204,6 +206,7 @@ function initHomeTabs() {
         });
         if (document.readyState === 'complete') alignInitialHash();
         else window.addEventListener('load', alignInitialHash, {once: true});
+        document.addEventListener('presentations:loaded', alignInitialHash, {once: true});
     }
 }
 

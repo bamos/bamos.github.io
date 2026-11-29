@@ -7,7 +7,7 @@ let browser;
 try {
     browser = await chromium.launch({channel: process.env.BROWSER_CHANNEL || undefined});
     const sweep = process.argv.includes('--sweep');
-    const variants = sweep ? ['publications', 'code', 'talks'] : [''];
+    const variants = sweep ? ['publications', 'code', 'presentations'] : [''];
     await Promise.all(variants.map(async section => {
         const page = await browser.newPage({viewport: {width: 2800, height: 1100}});
         // Analytics is irrelevant to layout and should not record test visits.

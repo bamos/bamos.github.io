@@ -13,6 +13,12 @@ templates or generator for homepage structure and publication markup. Use
 as well. Layouts, styles, JavaScript, and photos are maintained in this repository.
 The homepage search description uses the generated formal bio automatically.
 
+The Presentations tab loads the shared content from `/presentations/list.html`
+through `_includes/presentations.html` and `js/presentations.js`. The presentation
+repository owns its titles, years, links, and markup. The CV keeps the chronological
+talk and venue history for its PDF. For local previews, serve a presentations
+build at `/presentations/` on the same origin as this site.
+
 # w3c compliance continuous integration
 Travis CI builds the static website with Jekyll and uses
 [validate.rb](validate.rb) to check content for w3c compliance.

@@ -1,11 +1,12 @@
 // Run synchronously in the head so the first paint already matches the URL.
 (() => {
-    const sectionIds = ['publications', 'code', 'talks'];
+    const sectionIds = ['publications', 'code', 'presentations'];
 
     function parseViewHash(hash) {
         let value = hash.replace(/^#/, '');
         try { value = decodeURIComponent(value); } catch { /* Ignore malformed escapes. */ }
-        const parts = value.split('+').filter(Boolean);
+        const parts = value.split('+').filter(Boolean).map(part =>
+            part === 'talks' ? 'presentations' : part === '-talks' ? '-presentations' : part);
         const section = parts.map(part => part.replace(/^-/, ''))
             .find(part => sectionIds.includes(part));
         return {

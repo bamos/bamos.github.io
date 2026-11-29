@@ -249,7 +249,7 @@ img {
 /* The head script selects the URL's view before any content is painted. */
 html[data-home-section="publications"] .home-section:not(#publications),
 html[data-home-section="code"] .home-section:not(#code),
-html[data-home-section="talks"] .home-section:not(#talks),
+html[data-home-section="presentations"] .home-section:not(#presentations),
 html[data-home-section="collapsed"] .home-section,
 html[data-home-section="collapsed"] #last-updated,
 html[data-home-section] .home-section > h2:first-child,
@@ -267,6 +267,12 @@ html[data-home-formal="true"] #bio {
     margin: 1.5em 0 1.25em;
     border-bottom: 1px solid #d6e2e5;
     background: #fff;
+}
+
+@media (max-width: 480px) {
+    .home-tabs {
+        gap: 1em;
+    }
 }
 
 .home-sections {
@@ -419,7 +425,7 @@ html[data-home-formal="true"] #bio {
 @media (max-width: 1279px) {
     .home-section,
     .home-section [id] {
-        scroll-margin-top: calc(var(--home-navbar-height, 66px) + 74px);
+        scroll-margin-top: calc(var(--home-navbar-height, 66px) + var(--home-tabs-height, 50px) + 24px);
     }
 }
 

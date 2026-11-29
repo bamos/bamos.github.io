@@ -33,3 +33,7 @@ npm test -- --sweep
 
 Use `BROWSER_CHANNEL=chrome npm test` to use an installed Chrome instead of the
 downloaded browser. Stop the manual review server before running the headless check.
+
+The checks also cover the shared Presentations content and its fallback link.
+The review server supplies a presentation fixture so these checks do not need
+the separate presentations repository or its deployed website.
