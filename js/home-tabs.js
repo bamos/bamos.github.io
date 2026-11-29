@@ -198,8 +198,11 @@ function initHomeTabs() {
             presentationContent && !presentationContent.dataset.ready
             ? new Promise(resolve => document.addEventListener('presentations:ready', resolve, {once: true}))
             : Promise.resolve();
+        // Publication images can change the positions of year and paper anchors.
+        const panelImages = document.getElementById(initialView.section)?.querySelectorAll('img') || [];
+        const imagesReady = Promise.all([...panelImages].map(image => image.decode().catch(() => {})));
         // Wait for layout-affecting content, not unrelated images or analytics.
-        Promise.all([document.fonts.ready, presentationsReady]).then(async () => {
+        Promise.all([document.fonts.ready, presentationsReady, imagesReady]).then(async () => {
             if (!userInteracted && document.documentElement.hasAttribute('data-home-pending')) {
                 await restoreView(initialView, true);
                 // Let the sticky tabs/sidebar settle before the first visible frame.
