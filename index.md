@@ -59,12 +59,12 @@ and
 <h2 id="-publications"><i class="fa fa-chevron-right" style="font-size: 0.9em;"></i> Publications</h2>
 
 <span class="publication-metrics"><a href="https://scholar.google.com/citations?user=d8gdZR4AAAAJ" target="_blank">Google Scholar</a>: 15.4k+ citations and an h-index of&nbsp;48.</span>
-<span class="publication-selection-note">Selected publications I am a primary author on are&nbsp;<span style='background-color: #ffffd0'>highlighted</span>.</span>
+<span class="publication-selection-note">Selected publications I am a primary author on are&nbsp;<span class="publication-highlight">highlighted</span>.</span>
 
 <h2>2026</h2>
 <table class="table table-hover">
 
-<tr id="tr-reflection2026beam" style="background-color: #ffffd0">
+<tr id="tr-reflection2026beam" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 1.
 </td>
@@ -95,7 +95,7 @@ open-weight models on the Pareto frontier.
 </tr>
 
 
-<tr id="tr-amos2026numerical" style="background-color: #ffffd0">
+<tr id="tr-amos2026numerical" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 2.
 </td>
@@ -246,7 +246,7 @@ Users increasingly turn to AI systems for normative assistance—guidance on wha
 <h2>2025</h2>
 <table class="table table-hover">
 
-<tr id="tr-zheng2024onlineintrinsicrewardsdecision" style="background-color: #ffffd0">
+<tr id="tr-zheng2024onlineintrinsicrewardsdecision" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 9.
 </td>
@@ -295,7 +295,7 @@ external datasets nor source code.
 </tr>
 
 
-<tr id="tr-paulus2024advprompter" style="background-color: #ffffd0">
+<tr id="tr-paulus2024advprompter" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 10.
 </td>
@@ -314,7 +314,7 @@ We train the AdvPrompter using a novel algorithm that does not require access to
 </tr>
 
 
-<tr id="tr-haviv2024wasserstein" style="background-color: #ffffd0">
+<tr id="tr-haviv2024wasserstein" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 11.
 </td>
@@ -507,7 +507,7 @@ Today's generative models thrive with large amounts of supervised data and infor
 <h2>2024</h2>
 <table class="table table-hover">
 
-<tr id="tr-pooladian2024neural" style="background-color: #ffffd0">
+<tr id="tr-pooladian2024neural" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 18.
 </td>
@@ -621,7 +621,7 @@ Travel planning is a challenging and time-consuming task that aims to find an it
 <h2>2023</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2023tutorial" style="background-color: #ffffd0">
+<tr id="tr-amos2023tutorial" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 23.
 </td>
@@ -653,7 +653,7 @@ transport, and deep equilibrium networks.
 </tr>
 
 
-<tr id="tr-amos2023amortizing" style="background-color: #ffffd0">
+<tr id="tr-amos2023amortizing" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 24.
 </td>
@@ -725,7 +725,7 @@ high-quality solutions.
 </tr>
 
 
-<tr id="tr-amos2023meta" style="background-color: #ffffd0">
+<tr id="tr-amos2023meta" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 26.
 </td>
@@ -840,7 +840,7 @@ datasets.
 </tr>
 
 
-<tr id="tr-bansal2023taskmet" style="background-color: #ffffd0">
+<tr id="tr-bansal2023taskmet" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 29.
 </td>
@@ -949,7 +949,7 @@ after training.
 <h2>2022</h2>
 <table class="table table-hover">
 
-<tr id="tr-fickinger2021crossdomain" style="background-color: #ffffd0">
+<tr id="tr-fickinger2021crossdomain" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 32.
 </td>
@@ -1068,7 +1068,7 @@ to a baseline model.
 </tr>
 
 
-<tr id="tr-pineda2022theseus" style="background-color: #ffffd0">
+<tr id="tr-pineda2022theseus" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 35.
 </td>
@@ -1146,7 +1146,7 @@ trajectories.
 <h2>2021</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2021modelbased" style="background-color: #ffffd0">
+<tr id="tr-amos2021modelbased" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 37.
 </td>
@@ -1190,7 +1190,7 @@ an ensemble.
 </tr>
 
 
-<tr id="tr-cohen2021riemannian" style="background-color: #ffffd0">
+<tr id="tr-cohen2021riemannian" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 38.
 </td>
@@ -1582,7 +1582,7 @@ deploying state-of-the-art algorithms.
 <h2>2020</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2020differentiable" style="background-color: #ffffd0">
+<tr id="tr-amos2020differentiable" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 50.
 </td>
@@ -1714,7 +1714,7 @@ in graph embedding tasks.
 <h2>2019</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2019differentiable" style="background-color: #ffffd0">
+<tr id="tr-amos2019differentiable" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 55.
 </td>
@@ -1744,7 +1744,7 @@ enables rapid prototyping of the approaches in this thesis.
 </tr>
 
 
-<tr id="tr-amos2019differentiable3" style="background-color: #ffffd0">
+<tr id="tr-amos2019differentiable3" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 56.
 </td>
@@ -1823,7 +1823,7 @@ facilitate.
 <h2>2018</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2018learning" style="background-color: #ffffd0">
+<tr id="tr-amos2018learning" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 59.
 </td>
@@ -1862,7 +1862,7 @@ are available <a href="https://goo.gl/mZuqAV">here</a>.
 </tr>
 
 
-<tr id="tr-amos2018end" style="background-color: #ffffd0">
+<tr id="tr-amos2018end" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 60.
 </td>
@@ -1930,7 +1930,7 @@ video streams and analytics services.
 <h2>2017</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2017optnet" style="background-color: #ffffd0">
+<tr id="tr-amos2017optnet" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 63.
 </td>
@@ -1966,7 +1966,7 @@ constraints better than other neural architectures.
 </tr>
 
 
-<tr id="tr-amos2017input" style="background-color: #ffffd0">
+<tr id="tr-amos2017input" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 64.
 </td>
@@ -2149,7 +2149,7 @@ retrospective policy exceptions. Finally, we present a scalable, privacy-aware a
 <h2>2016</h2>
 <table class="table table-hover">
 
-<tr id="tr-amos2016openface" style="background-color: #ffffd0">
+<tr id="tr-amos2016openface" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 70.
 </td>
@@ -2179,7 +2179,7 @@ the Apache 2.0 license. It is available at:
 </tr>
 
 
-<tr id="tr-amos2016deepcompletion" style="background-color: #ffffd0">
+<tr id="tr-amos2016deepcompletion" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 71.
 </td>
