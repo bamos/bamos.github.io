@@ -471,7 +471,7 @@ html[data-home-formal="true"] #bio {
     margin-bottom: 0;
 }
 
-a:has(> .publicationImg):focus:not(:focus-visible) {
+a:has(> .publicationImg):focus {
     outline: none;
 }
 
