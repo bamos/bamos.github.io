@@ -2495,538 +2495,381 @@ malware machine learning classifiers.
 <h2 id="-code"><i class="fa fa-chevron-right" style="font-size: 0.9em;"></i> Code</h2>
 40k+ GitHub stars across all repositories.
 
-<table class="table table-hover">
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>1.</td>
-  <td>
+<hr>
+
+<ol>
+<li>
     <span class='cvdate'>2025</span>
     <a href="https://github.com/oripress/AlgoTune">oripress/AlgoTune</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;121
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>2.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2025</span>
     <a href="https://github.com/facebookresearch/adjoint_sampling">facebookresearch/adjoint_sampling</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;139
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>3.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2025</span>
     <a href="https://github.com/facebookresearch/oni">facebookresearch/oni</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;45
     </span>
- <span style='color: gray;'>| <em>Online LLM intrinsic rewards for NetHack</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>4.</td>
-  <td>
+ <span style='color: gray;'>| <em>Online LLM intrinsic rewards for NetHack</em></span></li>
+<li>
     <span class='cvdate'>2024</span>
     <a href="https://github.com/facebookresearch/advprompter">facebookresearch/advprompter</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;183
     </span>
- <span style='color: gray;'>| <em>Fast Adaptive Adversarial Prompting for LLMs</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>5.</td>
-  <td>
+ <span style='color: gray;'>| <em>Fast Adaptive Adversarial Prompting for LLMs</em></span></li>
+<li>
     <span class='cvdate'>2024</span>
     <a href="https://github.com/facebookresearch/lagrangian-ot">facebookresearch/lagrangian-ot</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;64
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>6.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2024</span>
     <a href="https://github.com/lazaratan/meta-flow-matching">lazaratan/meta-flow-matching</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;77
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>7.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2024</span>
     <a href="https://github.com/facebookresearch/soc-matching">facebookresearch/soc-matching</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;43
     </span>
- <span style='color: gray;'>| <em>Stochastic Optimal Control Matching</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>8.</td>
-  <td>
+ <span style='color: gray;'>| <em>Stochastic Optimal Control Matching</em></span></li>
+<li>
     <span class='cvdate'>2024</span>
     <a href="https://github.com/kuleshov/cornell-cs5785-2024-applied-ml">kuleshov/cornell-cs5785-2024-applied-ml</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;539
     </span>
- <span style='color: gray;'>| <em>Slides for our applied ML course</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>9.</td>
-  <td>
+ <span style='color: gray;'>| <em>Slides for our applied ML course</em></span></li>
+<li>
     <span class='cvdate'>2023</span>
     <a href="https://github.com/facebookresearch/amortized-optimization-tutorial">facebookresearch/amortized-optimization-tutorial</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;268
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>10.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2023</span>
     <a href="https://github.com/facebookresearch/taskmet">facebookresearch/taskmet</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;21
     </span>
- <span style='color: gray;'>| <em>Task-Driven Metric Learning for Model Learning</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>11.</td>
-  <td>
+ <span style='color: gray;'>| <em>Task-Driven Metric Learning for Model Learning</em></span></li>
+<li>
     <span class='cvdate'>2023</span>
     <a href="https://github.com/facebookresearch/w2ot">facebookresearch/w2ot</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;46
     </span>
- <span style='color: gray;'>| <em>Wasserstein-2 optimal transport</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>12.</td>
-  <td>
+ <span style='color: gray;'>| <em>Wasserstein-2 optimal transport</em></span></li>
+<li>
     <span class='cvdate'>2023</span>
     <a href="https://github.com/facebookresearch/LANCER">facebookresearch/LANCER</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;36
     </span>
- <span style='color: gray;'>| <em>Landscape Surrogate Learning Decision Losses</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>13.</td>
-  <td>
+ <span style='color: gray;'>| <em>Landscape Surrogate Learning Decision Losses</em></span></li>
+<li>
     <span class='cvdate'>2022</span>
     <a href="https://github.com/facebookresearch/theseus">facebookresearch/theseus</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;2.1k
     </span>
- <span style='color: gray;'>| <em>Differentiable non-linear optimization library</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>14.</td>
-  <td>
+ <span style='color: gray;'>| <em>Differentiable non-linear optimization library</em></span></li>
+<li>
     <span class='cvdate'>2022</span>
     <a href="https://github.com/facebookresearch/meta-ot">facebookresearch/meta-ot</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;108
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>15.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2022</span>
     <a href="https://github.com/bamos/presentations">bamos/presentations</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;140
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>16.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2022</span>
     <a href="https://github.com/facebookresearch/gwil">facebookresearch/gwil</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;27
     </span>
- <span style='color: gray;'>| <em>Gromov-Wasserstein Cross Domain Imitation Learning</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>17.</td>
-  <td>
+ <span style='color: gray;'>| <em>Gromov-Wasserstein Cross Domain Imitation Learning</em></span></li>
+<li>
     <span class='cvdate'>2022</span>
     <a href="https://github.com/facebookresearch/nocturne">facebookresearch/nocturne</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;298
     </span>
- <span style='color: gray;'>| <em>A partially-observable multi-agent driving simulator</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>18.</td>
-  <td>
+ <span style='color: gray;'>| <em>A partially-observable multi-agent driving simulator</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/facebookresearch/rcpm">facebookresearch/rcpm</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;68
     </span>
- <span style='color: gray;'>| <em>Riemannian Convex Potential Maps</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>19.</td>
-  <td>
+ <span style='color: gray;'>| <em>Riemannian Convex Potential Maps</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/facebookresearch/svg">facebookresearch/svg</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;59
     </span>
- <span style='color: gray;'>| <em>Model-based stochastic value gradient</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>20.</td>
-  <td>
+ <span style='color: gray;'>| <em>Model-based stochastic value gradient</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/facebookresearch/mbrl-lib">facebookresearch/mbrl-lib</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;1.1k
     </span>
- <span style='color: gray;'>| <em>Model-based reinforcement learning library</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>21.</td>
-  <td>
+ <span style='color: gray;'>| <em>Model-based reinforcement learning library</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/martius-lab/CombOptNet">martius-lab/CombOptNet</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;73
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>22.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/samcohen16/Aligning-Time-Series">samcohen16/Aligning-Time-Series</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;51
     </span>
- <span style='color: gray;'>| <em>Aligning time series on incomparable spaces</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>23.</td>
-  <td>
+ <span style='color: gray;'>| <em>Aligning time series on incomparable spaces</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/facebookresearch/neural_stpp">facebookresearch/neural_stpp</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;108
     </span>
- <span style='color: gray;'>| <em>Neural Spatio-Temporal Point Processes</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>24.</td>
-  <td>
+ <span style='color: gray;'>| <em>Neural Spatio-Temporal Point Processes</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/facebookresearch/neural-scs">facebookresearch/neural-scs</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;30
     </span>
- <span style='color: gray;'>| <em>Neural Fixed-Point Acceleration for SCS</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>25.</td>
-  <td>
+ <span style='color: gray;'>| <em>Neural Fixed-Point Acceleration for SCS</em></span></li>
+<li>
     <span class='cvdate'>2021</span>
     <a href="https://github.com/rtqichen/torchdiffeq">rtqichen/torchdiffeq</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;6.5k
     </span>
- <span style='color: gray;'>| <em>PyTorch Differentiable ODE Solvers (differentiable event handling)</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>26.</td>
-  <td>
+ <span style='color: gray;'>| <em>PyTorch Differentiable ODE Solvers (differentiable event handling)</em></span></li>
+<li>
     <span class='cvdate'>2020</span>
     <a href="https://github.com/facebookresearch/dcem">facebookresearch/dcem</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;124
     </span>
- <span style='color: gray;'>| <em>The Differentiable Cross-Entropy Method</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>27.</td>
-  <td>
+ <span style='color: gray;'>| <em>The Differentiable Cross-Entropy Method</em></span></li>
+<li>
     <span class='cvdate'>2019</span>
     <a href="https://github.com/facebookresearch/higher">facebookresearch/higher</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;1.6k
     </span>
- <span style='color: gray;'>| <em>PyTorch higher-order gradient and optimization library</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>28.</td>
-  <td>
+ <span style='color: gray;'>| <em>PyTorch higher-order gradient and optimization library</em></span></li>
+<li>
     <span class='cvdate'>2019</span>
     <a href="https://github.com/bamos/thesis">bamos/thesis</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;351
     </span>
- <span style='color: gray;'>| <em>Ph.D. Thesis LaTeX source code</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>29.</td>
-  <td>
+ <span style='color: gray;'>| <em>Ph.D. Thesis LaTeX source code</em></span></li>
+<li>
     <span class='cvdate'>2019</span>
     <a href="https://github.com/cvxgrp/cvxpylayers">cvxgrp/cvxpylayers</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;2.2k
     </span>
- <span style='color: gray;'>| <em>Differentiable Convex Optimization Layers</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>30.</td>
-  <td>
+ <span style='color: gray;'>| <em>Differentiable Convex Optimization Layers</em></span></li>
+<li>
     <span class='cvdate'>2019</span>
     <a href="https://github.com/locuslab/lml">locuslab/lml</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;59
     </span>
- <span style='color: gray;'>| <em>The Limited Multi-Label Projection Layer</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>31.</td>
-  <td>
+ <span style='color: gray;'>| <em>The Limited Multi-Label Projection Layer</em></span></li>
+<li>
     <span class='cvdate'>2018</span>
     <a href="https://github.com/locuslab/mpc.pytorch">locuslab/mpc.pytorch</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;1.1k
     </span>
- <span style='color: gray;'>| <em>Differentiable PyTorch Model Predictive Control library</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>32.</td>
-  <td>
+ <span style='color: gray;'>| <em>Differentiable PyTorch Model Predictive Control library</em></span></li>
+<li>
     <span class='cvdate'>2018</span>
     <a href="https://github.com/locuslab/differentiable-mpc">locuslab/differentiable-mpc</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;342
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>33.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/locuslab/icnn">locuslab/icnn</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;318
     </span>
- <span style='color: gray;'>| <em>Input Convex Neural Network experiments</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>34.</td>
-  <td>
+ <span style='color: gray;'>| <em>Input Convex Neural Network experiments</em></span></li>
+<li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/locuslab/optnet">locuslab/optnet</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;597
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>35.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/locuslab/qpth">locuslab/qpth</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;807
     </span>
- <span style='color: gray;'>| <em>Differentiable PyTorch QP solver</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>36.</td>
-  <td>
+ <span style='color: gray;'>| <em>Differentiable PyTorch QP solver</em></span></li>
+<li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/bamos/densenet.pytorch">bamos/densenet.pytorch</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;840
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>37.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/bamos/block">bamos/block</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;307
     </span>
- <span style='color: gray;'>| <em>Intelligent block matrix constructions</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>38.</td>
-  <td>
+ <span style='color: gray;'>| <em>Intelligent block matrix constructions</em></span></li>
+<li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/bamos/setGPU">bamos/setGPU</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;112
     </span>
- <span style='color: gray;'>| <em>Automatically use the least-loaded GPU</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>39.</td>
-  <td>
+ <span style='color: gray;'>| <em>Automatically use the least-loaded GPU</em></span></li>
+<li>
     <span class='cvdate'>2016</span>
     <a href="https://github.com/bamos/dcgan-completion.tensorflow">bamos/dcgan-completion.tensorflow</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;1.3k
     </span>
- <span style='color: gray;'>| <em>Image completion with GANs</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>40.</td>
-  <td>
+ <span style='color: gray;'>| <em>Image completion with GANs</em></span></li>
+<li>
     <span class='cvdate'>2015</span>
     <a href="https://github.com/cmusatyalab/openface">cmusatyalab/openface</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;15.5k
     </span>
- <span style='color: gray;'>| <em>Face recognition with deep neural networks</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>41.</td>
-  <td>
+ <span style='color: gray;'>| <em>Face recognition with deep neural networks</em></span></li>
+<li>
     <span class='cvdate'>2015</span>
     <a href="https://github.com/bamos/girl">bamos/girl</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;67
     </span>
- <span style='color: gray;'>| <em>GitHub README link checker</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>42.</td>
-  <td>
+ <span style='color: gray;'>| <em>GitHub README link checker</em></span></li>
+<li>
     <span class='cvdate'>2015</span>
     <a href="https://github.com/bamos/conference-tracker">bamos/conference-tracker</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;71
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>43.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2014</span>
     <a href="https://github.com/vtopt/qnstop">vtopt/qnstop</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;11
     </span>
- <span style='color: gray;'>| <em>Fortran quasi-Newton stochastic optimization library</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>44.</td>
-  <td>
+ <span style='color: gray;'>| <em>Fortran quasi-Newton stochastic optimization library</em></span></li>
+<li>
     <span class='cvdate'>2014</span>
     <a href="https://github.com/bamos/snowglobe">bamos/snowglobe</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;29
     </span>
- <span style='color: gray;'>| <em>Haskell-driven, self-hosted web analytics</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>45.</td>
-  <td>
+ <span style='color: gray;'>| <em>Haskell-driven, self-hosted web analytics</em></span></li>
+<li>
     <span class='cvdate'>2014</span>
     <a href="https://github.com/bamos/zsh-history-analysis">bamos/zsh-history-analysis</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;242
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>46.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2014</span>
     <a href="https://github.com/bamos/beamer-snippets">bamos/beamer-snippets</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;112
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>47.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/latex-templates">bamos/latex-templates</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;364
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>48.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/cparse/cparse">cparse/cparse</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;368
     </span>
- <span style='color: gray;'>| <em>C++ expression parser using Dijkstra's shunting-yard algorithm</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>49.</td>
-  <td>
+ <span style='color: gray;'>| <em>C++ expression parser using Dijkstra's shunting-yard algorithm</em></span></li>
+<li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/cv">bamos/cv</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;421
     </span>
- <span style='color: gray;'>| <em>Source for this CV: creates LaTeX/Markdown from YAML/BibTeX</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>50.</td>
-  <td>
+ <span style='color: gray;'>| <em>Source for this CV: creates LaTeX/Markdown from YAML/BibTeX</em></span></li>
+<li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/parsec-benchmark">bamos/parsec-benchmark</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;135
     </span>
- <span style='color: gray;'>| <em>PARSEC benchmark support for Arch Linux</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>51.</td>
-  <td>
+ <span style='color: gray;'>| <em>PARSEC benchmark support for Arch Linux</em></span></li>
+<li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/python-scripts">bamos/python-scripts</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;193
     </span>
-  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>52.</td>
-  <td>
+</li>
+<li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/reading-list">bamos/reading-list</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;184
     </span>
- <span style='color: gray;'>| <em>YAML reading list and notes system</em></span>  </td>
-</tr>
-<tr>
-  <td align='right' style='padding-right:0;padding-left:0;'>53.</td>
-  <td>
+ <span style='color: gray;'>| <em>YAML reading list and notes system</em></span></li>
+<li>
     <span class='cvdate'>2012</span>
     <a href="https://github.com/bamos/dotfiles">bamos/dotfiles</a>
     <span style="white-space: nowrap">
     | <i class="fa fas fa-star"></i>&nbsp;239
     </span>
- <span style='color: gray;'>| <em><i class="fa fas fa-heart"></i> Linux, xmonad, emacs, vim, zsh, tmux</em></span>  </td>
-</tr>
-</table>
+ <span style='color: gray;'>| <em><i class="fa fas fa-heart"></i> Linux, xmonad, emacs, vim, zsh, tmux</em></span></li>
+</ol>
 
 </section>
 

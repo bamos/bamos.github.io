@@ -47,7 +47,7 @@ try {
         const panel = doc.getElementById(section);
         panel.focus({preventScroll: true});
         check(win.getComputedStyle(panel).outlineStyle === 'none', `${section}: section focus draws a box around the content`);
-        const anchor = panel.querySelectorAll('tr')[20];
+        const anchor = panel.querySelectorAll(section === 'code' ? 'ol li' : 'tr')[20];
         for (const width of widths) {
             frame.style.width = width + 'px';
             await settle();

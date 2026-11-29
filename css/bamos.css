@@ -428,6 +428,11 @@ html[data-home-formal="true"] #bio {
     display: none;
 }
 
+#code > hr,
+[data-presentation-content] > hr {
+    margin: 6px 0;
+}
+
 /* Leave breathing room before entry numbers, including highlighted rows.
    The generated CV sets this cell's padding inline. */
 .table > tbody > tr > td[align="right"]:first-child {
