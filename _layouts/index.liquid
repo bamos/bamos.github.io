@@ -5,27 +5,14 @@ layout: base
 <div class="container">
   <div class="row">
     <div class="col-md-10 col-md-offset-1">
-<div class="index-profile-photo">
-<a class="index-profile-link" href="/images/me/2026-ai.png" target="_blank" rel="noopener" aria-label="Open full-size casual portrait">
+<button id="bio-toggle" class="index-profile-photo" type="button" role="switch" aria-checked="false" aria-label="Formal mode" aria-controls="about-intro bio">
 <img src="/images/me/2026-ai.png"
   class="index-profile-img"
   alt="Brandon Amos in a brown turtleneck"/>
-</a>
-<a class="index-profile-link is-formal" href="/images/me/2026-tux.png" target="_blank" rel="noopener" aria-label="Open full-size formal portrait">
 <img src="/images/me/2026-tux.png"
   class="index-profile-img is-formal"
   alt="Brandon Amos in a tuxedo"/>
-</a>
-<button id="bio-toggle" class="bio-toggle-icon" type="button" role="switch" aria-checked="false" aria-label="Formal biography" aria-controls="about-intro bio">
-  <svg class="bio-icon-formal" viewBox="0 0 24 16" width="20" height="14" focusable="false" aria-hidden="true">
-    <path d="M2 1.5a1 1 0 0 0-1 1v11a1 1 0 0 0 1.5.86L10 10V6L2.5 1.64a1 1 0 0 0-.5-.14ZM22 1.5a1 1 0 0 1 1 1v11a1 1 0 0 1-1.5.86L14 10V6l7.5-4.36a1 1 0 0 1 .5-.14Z" fill="currentColor"/>
-    <rect x="10" y="4.5" width="4" height="7" rx="1" fill="currentColor"/>
-  </svg>
-  <svg class="bio-icon-informal" viewBox="0 0 24 24" width="20" height="20" focusable="false" aria-hidden="true">
-    <path d="m9 5-5 5 5 5M4 10h10a5 5 0 0 1 0 10h-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-  </svg>
 </button>
-</div>
 {{ content }}
     </div>
   </div>
