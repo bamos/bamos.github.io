@@ -11,6 +11,13 @@
     --navigation-muted-color: #63715b;
     --navigation-hover-color: #b8c3b3;
     --navigation-focus-color: #edf2e8;
+    --text-selection-background: #cbdcbd;
+    --text-selection-color: #20331f;
+}
+
+::selection {
+    background-color: var(--text-selection-background);
+    color: var(--text-selection-color);
 }
 
 body {
