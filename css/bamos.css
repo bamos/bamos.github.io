@@ -471,6 +471,10 @@ html[data-home-formal="true"] #bio {
     margin-bottom: 0;
 }
 
+a:has(> .publicationImg):focus:not(:focus-visible) {
+    outline: none;
+}
+
 .publication-image-slot {
     display: contents;
 }
