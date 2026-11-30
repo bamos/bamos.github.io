@@ -52,6 +52,12 @@ async function validate(variant) {
         if(notch) {
             const y=[.5,...notch.slice(1).map(point=>Number(point.split(',').at(-1)))];
             check(y.every((value,index)=>index===0||value>=y[index-1]),'outline doubles back at the image notch');
+            const below=lines.find(line=>line.top>=picture.bottom&&line.right>picture.left);
+            if(overlap&&below&&lines.length) {
+                const wrappedInset=below.top-b.top-y.at(-1),topInset=lines[0].top-b.top-.5;
+                check(wrappedInset<=topInset+1,'excess top padding above text in the wrapped part of the abstract');
+                check(wrappedInset>=topInset-2,'wrapped outline is too close to the text');
+            }
         }
         const name=`${innerWidth}px ${variant} ${row.id}`;
         const result=document.createElement('p');result.className='case-result';result.textContent=(errors.length?'FAIL: ':'PASS: ')+name+(errors.length?' — '+errors.join('; '):'');

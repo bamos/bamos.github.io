@@ -6,7 +6,8 @@ import {readFile} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 const root=fileURLToPath(new URL('../../',import.meta.url));
-const ids=['amos2021modelbased','atanackovic2024meta','haviv2024wasserstein','reflection2026beam','cohen2021riemannian','chen2021learning','amos2018learning'];
+// IDs only select regression examples; the production layout uses measured geometry.
+const ids=['amos2021modelbased','atanackovic2024meta','haviv2024wasserstein','reflection2026beam','cohen2021riemannian','chen2021learning','amos2018learning','fickinger2021crossdomain'];
 const widths=[320,390,767,768,1024,1440];
 const caseCount=ids.length*widths.length*2;
 const html=await readFile(path.join(root,'_site/index.html'),'utf8');

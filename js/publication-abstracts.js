@@ -77,10 +77,27 @@ export function initAbstracts(root = document) {
             }
             const overlaps = picture.bottom > b.top && picture.top < b.bottom && picture.left > b.left && picture.left < b.right;
             const sideGap = 10, bottomGap = 6;
+            let notchY = overlaps ? picture.bottom - b.top + bottomGap : 0;
+            if (overlaps) {
+                const lines = [];
+                const range = document.createRange();
+                box.querySelectorAll('p').forEach(paragraph => {
+                    range.selectNodeContents(paragraph);
+                    lines.push(...range.getClientRects());
+                });
+                const below = lines.find(line => line.top >= picture.bottom && line.right > picture.left);
+                if (below && lines.length) {
+                    // Whole lines wrap around the float, so the first line below
+                    // it can sit well past the image's bottom. Match the top
+                    // padding of the box instead of leaving an empty shelf.
+                    const textInset = lines[0].top - b.top - 0.5;
+                    notchY = Math.max(notchY, below.top - b.top - textInset);
+                }
+            }
             svg.setAttribute('viewBox', `0 0 ${b.width} ${b.height}`);
             path.setAttribute('d', abstractOutline(b.width, b.height,
                 overlaps ? picture.left - b.left - sideGap : b.width,
-                overlaps ? picture.bottom - b.top + bottomGap : 0));
+                notchY));
         }
         const schedule = () => { if (!pending) pending = requestAnimationFrame(update); };
         const resize = new ResizeObserver(schedule);

@@ -6,7 +6,7 @@ This suite belongs to publication layout and runs without the pond.
 - `bundle exec jekyll build`
 - `node tests/publications/review.mjs`, then open `http://127.0.0.1:4003/`.
 
-The browser review automatically measures 84 cases: seven real publication
+The browser review automatically measures 96 cases: eight real publication
 illustrations (wide, tall, transparent and opaque), short/full abstracts, and
 320/390/767/768/1024/1440px viewports. It checks image position, viewport bounds,
 side/bottom text clearance, short-box outlines and excessive blank space.
