@@ -38,10 +38,21 @@ a {
     color: var(--link-color);
     text-decoration: none;
     transition: color 0.2s ease-in-out;
+    -webkit-tap-highlight-color: transparent;
 }
 
 a:visited {
     color: var(--link-color);
+}
+
+/* Bootstrap's native focus ring also appears on mouse clicks. */
+a:focus:not(:focus-visible) {
+    outline: none;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--navbar-text-color);
+    outline-offset: 3px;
 }
 
 a:hover,
