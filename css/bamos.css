@@ -697,8 +697,8 @@ a:has(> .publicationImg):focus {
     background: transparent;
     cursor: pointer;
     border-radius: 10px;
-    width: 200px;
-    height: 263px;
+    width: 180px;
+    height: 240px;
     border: 2px solid #b0ada6;
     overflow: hidden;
 }
@@ -727,7 +727,7 @@ html[data-home-formal="true"] .index-profile-img.is-formal {
 }
 
 html[data-home-formal="true"] .index-profile-photo {
-    width: 174px;
+    width: 158px;
 }
 
 .index-profile-photo:focus {
