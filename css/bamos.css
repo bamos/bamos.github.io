@@ -21,6 +21,11 @@
     color: var(--text-selection-color);
 }
 
+.publication-highlight,
+.abstract-box {
+    --text-selection-background: #c5d6b8;
+}
+
 body {
     padding-top: 6em;
 }
