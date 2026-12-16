@@ -12,6 +12,9 @@ bibliography: /data/full-vocab-opd.bib
 
 {% include bibliography.html %}
 
+It's been over ten years since my [last](https://bamos.github.io/2016/08/09/deep-completion/) blog post,
+time for another!
+
 On-policy distillation (OPD)
 is a key part of post-training
 {% include cite.html keys="agarwal2024on,gu2024minillm,lu2025on,ma2026mopd,kimiteam2026kimi,deepseekai2026deepseekv41,xiaomillmcoreteam2026mimo,nvidia2026nemotron,reflectionteam2026beam" %}.
@@ -61,16 +64,16 @@ and trainer step times:
 %}
 
 *Disclaimer.*
-By "free," I mean that full-vocab OPD has negligible compute and memory
-overhead relative to student-sampled OPD.
+By "free," I mean that full-vocab OPD has negligible compute
+and memory overhead relative to the naïve implementation.
 The gains from full-vocabulary OPD can be marginal
 (although still non-zero!), and these improvements may not be straightforward
 to apply when the teacher is not frozen, as in self-distillation
 methods like OPSD{% include cite.html keys="zhao2026self" %},
 SDFT{% include cite.html keys="shenfeld2026self" %},
 and SDPO{% include cite.html keys="hubotter2026reinforcement" %}.
-With sufficiently many teachers, keeping all of their LM heads on the
-trainer can become a memory bottleneck.
+With many teachers, keeping all of the LM heads on the
+trainer can become memory intensive.
 
 Some parts of this blog post come from my
 presentation on [post-training Beam](<https://bamos.github.io/presentations/2026.beam.html>){:target="_blank" rel="noopener noreferrer"}.
@@ -231,9 +234,6 @@ networking conditions:
    url="/data/2026-12-16-full-vocab-opd/transport.png"
    caption="Transporting hidden states significantly reduces the communication cost."
 %}
-
-An additional benefit of having the teacher's LM head on the trainer
-is that we can apply it to just a few hidden states at a time.
 
 ## Blockwise KL computation
 
