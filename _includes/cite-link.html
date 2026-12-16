@@ -1,0 +1,53 @@
+{%- comment -%}
+  GitHub Pages builds this with Liquid alone. Read one braced field per line.
+  Use shortauthor and extrayear to disambiguate names and years.
+{%- endcomment -%}
+{%- assign id = include.key | strip -%}
+{%- assign marker = id | prepend: '{' | append: ',' -%}
+{%- assign entry = bib_entries | where_exp: 'ref', 'ref contains marker' | first -%}
+{%- assign title = nil -%}
+{%- assign authors = nil -%}
+{%- assign url = nil -%}
+{%- assign year = nil -%}
+{%- assign venue = '' -%}
+{%- assign shortauthor = '' -%}
+{%- assign suffix = '' -%}
+{%- assign fields = entry | split: '<br />' -%}
+{%- for field in fields -%}
+  {%- unless field contains '=' %}{% continue %}{% endunless -%}
+  {%- assign key_name = field | split: '=' | first -%}
+  {%- assign value = field | remove_first: key_name | remove_first: '=' | strip
+      | remove_first: '{' | remove: '},' | remove: '}' -%}
+  {%- assign key_name = key_name | strip | downcase -%}
+  {%- case key_name -%}
+    {%- when 'title' %}{% assign title = value | remove: '{' -%}
+    {%- when 'author' %}{% assign authors = value | split: ' and ' -%}
+    {%- when 'shortauthor' %}{% assign shortauthor = value -%}
+    {%- when 'year' %}{% assign year = value -%}
+    {%- when 'extrayear' %}{% assign suffix = value -%}
+    {%- when 'url' %}{% assign url = value -%}
+    {%- when 'booktitle', 'journal' %}{% assign venue = value | append: ' ' -%}
+  {%- endcase -%}
+{%- endfor -%}
+{%- capture author -%}
+  {%- if include.name or shortauthor != '' -%}
+    {{ include.name | default: shortauthor }}
+  {%- else -%}
+    {%- for name in authors -%}
+      {%- if forloop.index == 2 %} & {% endif -%}
+      {%- if name contains '{' -%}{{ name | remove: '{' }}
+      {%- elsif name contains ',' -%}{{ name | split: ',' | first }}
+      {%- else -%}{{ name | split: ' ' | last }}
+      {%- endif -%}
+      {%- if authors.size > 2 %} et al.{% break %}{% endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if title and authors and year and url -%}
+  {%- assign date = venue | append: year | append: suffix -%}
+  <a data-cite="{{ id | escape }}" href="{{ include.url | default: url | escape }}" title="{{ title | escape }}" target="_blank" rel="noopener noreferrer">
+    {{- author | escape }}{% if include.textual %} ({{ date | escape }}){% else %}, {{ date | escape }}{% endif -%}
+  </a>
+{%- else -%}
+  <strong>Missing or incomplete citation: {{ id | escape }}</strong>
+{%- endif -%}

@@ -1,0 +1,8 @@
+{%- assign keys = include.keys | default: include.key | split: ',' -%}
+{%- for key in keys -%}
+  {%- unless forloop.first -%}
+    {%- if forloop.last -%}
+      {%- if keys.size > 2 %},{% endif %} and {% else %}, {% endif -%}
+  {%- endunless -%}
+  {% include cite-link.html key=key textual=true name=include.name url=include.url %}
+{%- endfor -%}

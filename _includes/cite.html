@@ -1,0 +1,7 @@
+{%- assign keys = include.keys | split: ',' -%}
+{{ ' ' }}<span class="citation">(
+{%- for key in keys -%}
+  {%- unless forloop.first %}; {% endunless -%}
+  {% include cite-link.html key=key %}
+{%- endfor -%}
+)</span>
