@@ -67,13 +67,20 @@ and trainer step times:
 By "free," I mean that full-vocab OPD has negligible compute
 and memory overhead relative to the naïve implementation.
 The gains from full-vocabulary OPD can be marginal
-(although still non-zero!), and these improvements may not be straightforward
+although still non-zero, especially in settings where
+the student samples do not give good coverage over the
+teacher's distribution.
+Storing the teacher's hidden states on disk for reproducability
+and replayability can incur significant disk space.
+And, these improvements may not be straightforward
 to apply when the teacher is not frozen, as in self-distillation
 methods like OPSD{% include cite.html keys="zhao2026self" %},
 SDFT{% include cite.html keys="shenfeld2026self" %},
 and SDPO{% include cite.html keys="hubotter2026reinforcement" %}.
 With many teachers, keeping all of the LM heads on the
-trainer can become memory intensive.
+trainer can become memory intensive, although
+{% include citet.html key="deepseekai2026deepseekv4" name="DeepSeek-V4" url="https://arxiv.org/html/2606.19348v1#S5.SS2.SSS2" %}
+propose a nice way of getting around this.
 
 Some parts of this blog post come from my
 presentation on [post-training Beam](<https://bamos.github.io/presentations/2026.beam.html>){:target="_blank" rel="noopener noreferrer"}.
@@ -198,8 +205,9 @@ We'll first address how to get around the significant memory overhead
 of instantiating the full-vocabulary next-token log-probs
 in [equation](#eq-kl)
 using the hidden-state transport approach from
-{% include citet.html key="zhang2026kdflow" name="KDFlow" url="https://arxiv.org/abs/2603.01875v1" %}
-and {% include citet.html key="deepseekai2026deepseekv4" name="DeepSeek-V4" url="https://arxiv.org/html/2606.19348v1#S5.SS2.SSS2" %}.
+{% include citet.html key="zhang2026kdflow" name="KDFlow" url="https://arxiv.org/abs/2603.01875v1" %},
+{% include citet.html key="deepseekai2026deepseekv4" name="DeepSeek-V4" url="https://arxiv.org/html/2606.19348v1#S5.SS2.SSS2" %},
+and {% include citet.html key="pai2026nitrobrew" name="Nitrobrew" %}.
 {% include citet.html key="mistralai2026mistral" name="Mistral Large 4" %}
 also uses this approach.
 
@@ -253,8 +261,10 @@ to use a fused blockwise kernel to compute the divergence.
 We only instantiate the predictions for a small chunk of the rollout at a time,
 so even with the full vocabulary, the memory overhead of the logits is
 negligible.
+{% include citet.html key="pai2026nitrobrew" name="Nitrobrew" url="https://github.com/tilde-research/nitrobrew-release" %}
+uses a similar approach, chunking along the vocabulary dimension, and
 {% include citet.html key="mistralai2026mistral" name="Mistral Large 4" %}
-also uses a fused kernel for the backward pass.
+uses a fused kernel for the backward pass.
 Vishal Padia has also reimplemented a version of this kernel
 in [this blog post](<https://kyrieblunders.bearblog.dev/glint-mopd/>){:target="_blank" rel="noopener noreferrer"}.
 
