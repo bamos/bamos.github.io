@@ -1,0 +1,14 @@
+{% assign katex = 'https://cdn.jsdelivr.net/npm/katex@0.19.1/dist' %}
+<link rel="stylesheet" href="/css/post.css?v={{ asset_version }}">
+<link rel="stylesheet" href="{{ katex }}/katex.min.css">
+<link rel="stylesheet" media="print" href="/css/post-print.css?v={{ asset_version }}">
+<style media="print">
+  :root {
+    --post-title: {{ page.title | strip_html | jsonify }};
+    --post-author: {{ page.author | default: site.name | strip_html | jsonify }};
+  }
+</style>
+<script defer src="/js/post-toc.js?v={{ asset_version }}"></script>
+<script defer src="{{ katex }}/katex.min.js"></script>
+<script defer src="{{ katex }}/contrib/auto-render.min.js"></script>
+<script defer src="/js/post-math.js?v={{ asset_version }}"></script>

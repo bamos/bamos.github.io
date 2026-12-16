@@ -25,6 +25,9 @@
   <link rel="alternate" type="application/rss+xml" href="/atom.xml" />
 
   {% include site-styles.html %}
+  {% if page.layout == 'post' %}
+  {% include post-head.html %}
+  {% endif %}
   {% if page.layout == 'index' %}
   <script type="module" src="/js/home-tabs.js?v={{ asset_version }}"></script>
   <script type="module" src="/js/presentations.js?v={{ asset_version }}"></script>
@@ -34,14 +37,12 @@
 
 </head>
 
-<body>
+<body{% if page.layout == 'post' %} class="post-page"{% endif %}>
 {% include site-header.html %}
 
 {{ content }}
 
         <script src="/vendor/js/bootstrap.min.js"></script>
-        <script src="/vendor/js/anchor.min.js"></script>
-        <script src="/vendor/js/jquery.toc.js"></script>
         <script type="text/javascript">
           {% if page.layout == 'index' or page.path == 'bio.md' %}
           document.addEventListener('copy', event => {

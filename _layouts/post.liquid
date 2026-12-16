@@ -2,10 +2,21 @@
 layout: singlePage
 ---
 
-<h1>{{ page.title }}</h1>
-<em>{{ page.date | date: "%B %e, %Y" }}</em>
-<br>
-
-<hr>
-
-{{ content }}
+<article class="blog-post">
+  <header class="post-header">
+    <div class="post-heading">
+      <h1 id="post-title">{{ page.title }}</h1>
+      {% if page.title_reference %}
+      <span class="title-reference">(à la <a href="{{ page.title_reference.url | escape }}">{{ page.title_reference.title | escape }}</a>)</span>
+      {% endif %}
+    </div>
+    <div class="visible-print-block post-author">{{ page.author | default: site.name | escape }}</div>
+    <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %e, %Y" }}</time>
+    <nav class="post-toc hidden-print" aria-label="Table of contents" hidden>
+      <span>Contents</span>
+      <button type="button" aria-controls="post-sections" aria-expanded="false">Contents</button>
+      <div id="post-sections"></div>
+    </nav>
+  </header>
+  {{ content }}
+</article>

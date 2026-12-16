@@ -1,0 +1,286 @@
+.post-page { --post-width: 740px; padding-top: 96px; }
+/* Keep the navigation and article on the same readable column. */
+.post-page .container { width: 100%; max-width: var(--post-width); }
+.post-page .container > .row > .col-md-10 { width: 100%; margin-left: 0; }
+.blog-post {
+    font-size: 17px;
+    line-height: 1.6;
+    padding-bottom: 48px;
+    counter-reset: section var(--section-offset, 0) post-figure;
+}
+.blog-post:has(> h2.section-zero:first-of-type) { --section-offset: -1; }
+.blog-post h2, #post-sections a:not(.subsection) { counter-reset: subsection; }
+.blog-post h2:not(.unnumbered)::before, #post-sections a:not(.unnumbered, .subsection)::before {
+    counter-increment: section;
+    content: counter(section) "\2002";
+}
+.blog-post h3::before, #post-sections a.subsection::before {
+    counter-increment: subsection;
+    content: counter(section) "." counter(subsection) "\2002";
+}
+.blog-post .post-header { margin: 0 0 24px; }
+.blog-post h1, .blog-post h2, .blog-post h3, .blog-post h4 {
+    font-family: "Source Sans Pro", sans-serif;
+    font-size: 20px;
+    font-weight: 300;
+    font-style: normal;
+    line-height: 1.3;
+    color: #30392d;
+    padding-top: 0;
+    scroll-margin-top: 88px;
+}
+.blog-post .post-heading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    column-gap: .45em;
+    margin-bottom: 4px;
+}
+.blog-post h1 { margin: 0; }
+.blog-post h2 { margin: 32px 0 12px; }
+.blog-post h3 { margin: 24px 0 8px; font-size: 18px; }
+.blog-post h4 { margin: 24px 0 8px; }
+.blog-post .post-header + h2 { margin-top: 0; }
+.blog-post .title-reference { color: #5e6659; font-size: 16px; line-height: 1.4; }
+.blog-post .post-header time {
+    display: block;
+    color: #63715b;
+    font-size: 14px;
+    line-height: 1.5;
+    font-style: normal;
+}
+.post-toc { margin-top: 12px; }
+.post-toc > span, .post-toc button[aria-expanded="false"] + div { display: none; }
+.post-toc button {
+    border: 0;
+    background: none;
+    padding: 0;
+    color: var(--link-color);
+}
+.post-toc button::before { content: "▸ "; }
+.post-toc button[aria-expanded="true"]::before { content: "▾ "; }
+#post-sections {
+    counter-reset: section var(--section-offset, 0);
+    margin-top: 6px;
+}
+#post-sections a {
+    display: flex;
+    padding: 5px 7px;
+    margin-top: 2px;
+    color: var(--navigation-muted-color);
+    font-size: 15px;
+    line-height: 1.3;
+    border-radius: 3px;
+}
+#post-sections a::before { white-space: pre; }
+#post-sections a.subsection {
+    margin-left: 15px;
+    padding-block: 3px;
+    font-size: 14px;
+}
+#post-sections a:hover, #post-sections a[aria-current] {
+    color: var(--navbar-text-color);
+    background: var(--navigation-focus-color);
+}
+/* Shift the article and navbar together when the left gutter needs more room. */
+@media screen and (min-width: 992px) {
+    .post-page {
+        --sidebar-space: 230px;
+        --post-gutter: max(var(--sidebar-space), (100% - var(--post-width)) / 2);
+    }
+    .post-page .container { margin-left: var(--post-gutter); }
+    .post-toc {
+        position: fixed;
+        top: 90px;
+        right: calc(100% - var(--post-gutter) + 15px);
+        width: min(240px, var(--post-gutter) - 30px);
+        max-height: calc(100dvh - 114px);
+        overflow-y: auto;
+        margin: 0;
+    }
+    .post-toc button { display: none; }
+    .post-toc > span {
+        display: block;
+        border-left: 2px solid var(--navbar-text-color);
+        padding: 5px 10px;
+        color: var(--navbar-text-color);
+    }
+    #post-sections { display: block; margin-left: 5px; }
+    #post-sections > div:not(:has([aria-current])) .subsection { display: none; }
+    .post-toc a:focus-visible { outline-offset: -2px; }
+}
+.blog-post p, .blog-post ul, .blog-post ol { margin-top: 0; margin-bottom: 16px; }
+@media screen {
+    .blog-post > p { letter-spacing: -.01em; }
+    .blog-post > p :is(.katex, code) { letter-spacing: normal; }
+    /* Allow for the overhang of the slanted face before upright text. */
+    .blog-post p > em { margin-inline-end: .1em; }
+    /* Optically align inline math with Source Sans Pro. */
+    .blog-post .katex:not(.katex-display *, .kl-algorithm *) { vertical-align: .03em; }
+}
+.blog-post p code { overflow-wrap: anywhere; }
+/* Group each image and caption, with a clear pause before the next figure. */
+.blog-post .image-wrapper { margin: 24px 0 32px; }
+.blog-post .image-wrapper a > img { margin: 0; padding: 0; cursor: zoom-in; }
+.blog-post .image-wrapper > p:not(.image-caption) { margin-bottom: 0; }
+.blog-post .image-caption {
+    counter-increment: post-figure;
+    max-width: 72ch;
+    margin: 8px auto 0;
+    padding: 0 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 300;
+    font-style: normal;
+    text-align: center;
+    color: #5e6659;
+}
+.blog-post .image-wrapper.framed-figure { margin: 16px 0 22px; }
+.blog-post .image-wrapper.framed-figure img {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    padding: clamp(5px, 1.5vw, 12px);
+    border: 1px solid #c8cfc4;
+    border-radius: 10px;
+}
+.blog-post .framed-figure .image-caption {
+    max-width: none;
+    padding: 0;
+    text-wrap: pretty;
+}
+.blog-post .image-caption::before {
+    content: "Figure " counter(post-figure) ". ";
+    font-size: .85em;
+    font-weight: 400;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: #63715b;
+}
+.blog-post .katex { font-size: 1.05em; color: #4a5046; }
+.blog-post .equation { scroll-margin-top: 96px; }
+.blog-post .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
+@media (max-width: 410px) {
+    /* Leave a gutter for KaTeX's right-aligned equation numbers. */
+    .blog-post .equation .katex-display { margin-inline: -14px; }
+    .blog-post .equation .katex { font-size: clamp(16px, 5vw, 1.05em); }
+    .blog-post .equation .katex-html { padding-right: 1.8em; min-width: max-content; }
+}
+@media (max-width: 540px) {
+    /* Allow the sum to wrap as a unit after the two expectations. */
+    .blog-post #eq-opd .katex-html { white-space: normal; min-width: 0; padding-inline: 1.7em; }
+    .blog-post #eq-opd .katex-base { margin-block: .22em; }
+    .blog-post #eq-opd .katex-tag { top: 50%; transform: translateY(-50%); }
+}
+.blog-post .kl-algorithm {
+    --indent: clamp(8px, 2.5vw, 20px);
+    --algorithm-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+    margin: 12px 0;
+    padding: clamp(10px, 2vw, 18px);
+    background: #f7f8f5;
+    border: 1px solid #dce3d7;
+    border-radius: 8px;
+    color: #28343d;
+    font: 14px/1.7 var(--algorithm-mono);
+}
+.blog-post .kl-algorithm p,
+.blog-post .kl-algorithm > div {
+    font: 16px/1.4 "Source Sans Pro", sans-serif;
+}
+.blog-post .kl-algorithm p { margin: 0 0 .5em; }
+.blog-post .kl-algorithm p b { margin-right: .45em; }
+.blog-post .kl-algorithm > div { color: #52635a; }
+.blog-post .kl-algorithm > div b { color: #176550; }
+.blog-post .kl-algorithm li b { color: #873777; font-weight: 600; }
+.blog-post .kl-algorithm .katex {
+    display: inline-block;
+    max-width: 100%;
+    font-size: 1.13em;
+    color: #245783;
+}
+.blog-post .kl-algorithm .mop { color: #006751; }
+.blog-post .kl-algorithm .mrel { color: #873777; }
+.blog-post .kl-algorithm ol { margin: .8em 0 0; padding-left: 2.25em; }
+.blog-post .kl-algorithm li::marker {
+    content: counter(list-item) "\2003";
+    font-size: .9em;
+    color: #6d7771;
+}
+.blog-post .kl-algorithm .indent-1 { padding-left: var(--indent); }
+.blog-post .kl-algorithm .indent-2 { padding-left: calc(2 * var(--indent)); }
+.blog-post .kl-algorithm .indent-3 { padding-left: calc(3 * var(--indent)); }
+.blog-post .kl-algorithm .helper { margin-top: 1em; }
+@media screen {
+    .blog-post .kl-algorithm { text-wrap: balance; }
+    .blog-post .kl-algorithm ol {
+        margin-top: .6em;
+        border-top: 1px solid #dce3d7;
+        padding: .6em 0 0 1.85em;
+        font: 16px/1.55 "Source Sans Pro", sans-serif;
+    }
+    .blog-post .kl-algorithm li b { font: 600 14px var(--algorithm-mono); }
+    .blog-post .kl-algorithm li::marker { font: 12.5px var(--algorithm-mono); }
+    /* Wrap between expressions, keeping trailing punctuation with the math. */
+    .blog-post .kl-algorithm .katex { display: inline; white-space: nowrap; }
+    .blog-post .kl-algorithm li .katex { font-size: 1em; }
+}
+@media screen and (max-width: 490px) {
+    .blog-post .kl-algorithm { margin-inline: -22px; padding-inline: 8px; }
+    .blog-post .kl-algorithm p b { display: block; }
+    .blog-post .kl-algorithm ol { padding-left: 1.65em; }
+}
+.blog-post pre { margin: 16px 0 24px; padding: 16px; border: 1px solid #dce3d7; border-radius: 8px; background: #f7f8f5; }
+@media (max-width: 600px) {
+    .post-page { padding-top: 88px; }
+}
+
+.blog-post .post-citation h2 { margin: 16px 0 6px; }
+.blog-post .post-citation p { margin-bottom: 8px; }
+.blog-post .post-citation pre { margin-top: 8px; }
+
+.blog-post .quote-list {
+    overflow: auto;
+    margin: 16px 0;
+    padding: 8px 4px 8px 8px;
+    font-size: 15px;
+    line-height: 1.45;
+    border: 1px solid var(--navigation-border-color);
+    border-left: 3px solid #8c9f7d;
+    border-radius: 0 6px 6px 0;
+    background: #f3f5ee;
+}
+/* An explicit width keeps the thumb visible with auto-hiding desktop scrollbars. */
+.quote-list::-webkit-scrollbar { width: 12px; height: 12px; }
+.quote-list::-webkit-scrollbar-thumb {
+    background: #819276;
+    border: 3px solid #f3f5ee;
+    border-radius: 6px;
+}
+.quote-list::-webkit-scrollbar-thumb:hover { background: var(--navigation-muted-color); }
+@supports not selector(::-webkit-scrollbar) {
+    .quote-list { scrollbar-color: #819276 #f3f5ee; }
+}
+.blog-post .quote-list ol { margin: 0; padding-left: 1.6em; }
+@media screen {
+    .blog-post .quote-list {
+        /* Allow expansion into the right margin without widening the page. */
+        min-width: min(100%, 16em);
+        max-width: calc(100% + max(0px, (100vw - var(--post-width) - var(--sidebar-space, 0px)) / 2));
+        height: 17em;
+        min-height: 5em;
+        max-height: max-content;
+        scrollbar-gutter: stable;
+        resize: both;
+    }
+    .blog-post .quote-list li { line-height: 1.3; }
+    .blog-post .quote-list li + li { margin-top: .24em; }
+}
+@media screen and (min-width: 768px) {
+    .blog-post .quote-list > ol {
+        font-size: .9em;
+        letter-spacing: -.014em;
+    }
+}
+.blog-post .quote-list .citation { display: inline-block; max-width: 100%; }
+.blog-post .quote-list:focus-visible { outline: 2px solid var(--link-color); outline-offset: 3px; }

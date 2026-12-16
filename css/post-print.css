@@ -1,0 +1,138 @@
+:root {
+    --paper-font: KaTeX_Main, "Latin Modern Roman", "Computer Modern", serif;
+}
+@page {
+    margin: .6in .75in;
+    @top-left { content: var(--post-title); font: italic 9pt var(--paper-font); color: #555; }
+    @top-right { content: var(--post-author); font: 9pt var(--paper-font); color: #555; }
+    @bottom-center { content: counter(page); font: 10pt var(--paper-font); }
+}
+@page :first {
+    @top-left { content: "\00a0"; }
+    @top-right { content: none; }
+}
+
+/* Undo the site navigation gutter and Bootstrap's expanded link URLs. */
+.post-page, .post-page .container, .post-page .row, .post-page .col-md-10 {
+    float: none;
+    margin: 0;
+    padding: 0;
+    width: auto;
+    max-width: none;
+}
+.blog-post a[href]::after { content: none; }
+.blog-post a, .blog-post a:visited { text-decoration: none; color: #22534d !important; }
+.blog-post {
+    padding: 0;
+    font: 10pt/1.28 var(--paper-font);
+}
+.blog-post p, .blog-post ol, .blog-post ul { margin-bottom: 5pt; }
+.blog-post > p {
+    text-align: justify;
+    text-wrap: pretty;
+    hyphens: auto;
+    orphans: 2;
+    widows: 2;
+}
+.blog-post .post-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    margin-bottom: 9pt;
+    padding-bottom: 6pt;
+    border-bottom: .5pt solid #aaa;
+    break-after: avoid;
+}
+.blog-post .post-heading { grid-column: 1 / -1; margin-bottom: 1pt; column-gap: 8pt; }
+.blog-post h1 { font: bold 23pt/1.15 var(--paper-font); }
+.blog-post .title-reference { font-size: 10pt; }
+.blog-post .post-author { margin-top: 5pt; font-size: 11.5pt; }
+.blog-post .post-header time { font: 10pt/1.25 var(--paper-font); color: #444 !important; }
+.blog-post h2, .blog-post h3 {
+    clear: both;
+    margin: 11pt 0 5pt;
+    font: bold 14pt/1.15 var(--paper-font);
+    break-after: avoid;
+}
+.blog-post h3 { font-size: 11.5pt; }
+.blog-post code { font-size: .87em; padding: 0; }
+.blog-post p:has(+ .equation),
+.blog-post .equation, .blog-post .image-wrapper,
+.blog-post .kl-algorithm, .blog-post .quote-list li, .blog-post .post-citation {
+    break-inside: avoid;
+}
+.blog-post p:has(+ .equation) { break-after: avoid; }
+.blog-post .equation, .blog-post .katex-display { margin: 6pt 0; padding: 0; overflow: visible; }
+.blog-post .katex { font-size: 1em; }
+/* Let text fill the page when a figure or listing moves to the next one. */
+.blog-post .framed-figure:not(h2 + *), .blog-post .kl-algorithm {
+    float: left;
+    clear: both;
+    width: 100%;
+}
+/* A full-page-width listing can float past the next heading. Keep it
+   between paragraphs so it doesn't interrupt a sentence. */
+.blog-post .kl-algorithm + h2 { clear: none; }
+.blog-post .kl-algorithm ~ p { break-inside: avoid; }
+.blog-post .image-wrapper, .blog-post .image-wrapper.framed-figure { margin: 4pt auto 7pt; }
+.blog-post .image-wrapper.framed-figure img {
+    padding: 0;
+    border: none;
+    margin-inline: auto;
+    width: auto;
+    max-width: 100%;
+}
+/* Keep the lead figure full width. Scale taller diagrams to the printed page. */
+.blog-post .framed-figure:not(.figure-intro) img { max-height: 27vh; }
+.blog-post .image-wrapper a { display: contents; }
+.blog-post .image-wrapper .image-caption {
+    max-width: none;
+    padding: 0;
+    font: 9pt/1.23 var(--paper-font);
+    margin: 4pt auto 0;
+    text-align: center;
+}
+.blog-post .image-caption::before { text-transform: none; letter-spacing: 0; font: bold 1em var(--paper-font); }
+.blog-post .kl-algorithm {
+    font: 8.5pt/1.17 var(--paper-font);
+    --indent: 1.6em;
+    margin: 0 0 5pt;
+    padding: 4pt 0;
+    border: none;
+    border-block: .7pt solid #333;
+    border-radius: 0;
+}
+.blog-post .kl-algorithm p,
+.blog-post .kl-algorithm > div { font: 9.5pt/1.2 var(--paper-font); }
+.blog-post .kl-algorithm p { margin-bottom: 3pt; }
+.blog-post .kl-algorithm ol { margin: 4pt 0 0; padding-top: 4pt; border-top: .5pt solid #999; }
+.blog-post .kl-algorithm .katex { display: inline; white-space: nowrap; font-size: 1em; }
+.blog-post .kl-algorithm .helper { margin-top: .4em; }
+.blog-post .quote-list {
+    /* Ignore the reader's on-screen resize when printing. */
+    width: auto !important;
+    height: auto !important;
+    overflow: visible;
+    margin: 7pt 0;
+    padding: 7pt 6pt 7pt 8pt;
+    /* Bootstrap clears all backgrounds when printing. */
+    background: #f3f5ee !important;
+    print-color-adjust: exact;
+    font-size: 8.5pt;
+    line-height: 1.22;
+}
+.blog-post .quote-list li + li { margin-top: 1pt; }
+.blog-post .quote-list li { text-wrap: pretty; }
+.blog-post .quote-list li::marker { color: #59655c !important; }
+.blog-post .post-citation { clear: both; font-size: 9.5pt; }
+.blog-post .post-citation h2 { margin: 10pt 0 4pt; }
+.blog-post .post-citation p { margin-bottom: 3pt; }
+.blog-post .post-citation pre {
+    font: 8.5pt/1.12 KaTeX_Typewriter, monospace;
+    margin: 5pt 0 0;
+    padding: 4pt 7pt;
+    border: none;
+    border-left: 1.5pt solid #bbb;
+    border-radius: 0;
+}
+.blog-post .post-citation code, .blog-post .post-citation code span { font: inherit; }

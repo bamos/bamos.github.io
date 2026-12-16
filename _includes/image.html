@@ -2,12 +2,13 @@
 Source: https://superdevresources.com/image-caption-jekyll/
 {% endcomment %}
 
-<div class="image-wrapper" >
+{% assign image_text = include.caption | strip_html | escape %}
+<div class="image-wrapper{% if page.frame_figures %} framed-figure{% endif %}">
 {% if include.url %}
-<a href="{{ include.url }}" title="{{ include.title }}" target="_blank">
-{% endif %}
-<img src="{{ include.img }}" alt="{{ include.title }}"/>
-{% if include.url %}
+<a href="{{ include.url }}"{% if include.caption %} title="{{ image_text }}"{% endif %} target="_blank" rel="noopener noreferrer">
+{%- endif -%}
+<img src="{{ include.img }}" alt="{{ image_text }}"/>
+{%- if include.url -%}
 </a>
 {% endif %}
 {% if include.caption %}

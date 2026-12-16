@@ -1,0 +1,18 @@
+{% assign citation_author = page.author | default: site.name %}
+{% assign citation_url = page.url | prepend: 'https://bamos.github.io' %}
+## {{ include.heading | default: 'Cite this post' }}
+{: .unnumbered }
+
+{{ include.intro }}
+
+{{ citation_author }}. “{{ page.title }}” {{ page.date | date: "%B %-d, %Y" }}.
+
+```bibtex
+@misc{ {{- page.citation_key -}},
+  author = { {{- citation_author -}} },
+  title = {% raw %}{{{% endraw %}{{ page.title }}{% raw %}}}{% endraw %},
+  year = { {{- page.date | date: '%Y' -}} },
+  url = { {{- citation_url -}} },
+  note = {Blog post}
+}
+```

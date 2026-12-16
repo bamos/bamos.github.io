@@ -22,7 +22,8 @@
 }
 
 .publication-highlight,
-.abstract-box {
+.abstract-box,
+.quote-list {
     --text-selection-background: #c5d6b8;
 }
 
@@ -145,10 +146,6 @@ h3 {
     font-size: 1em;
     padding-top: 3.5em;
     margin-top: -3.5em;
-}
-
-#toc .toc-h3 {
-    padding-left: 3em;
 }
 
 .vcenter {
@@ -629,6 +626,7 @@ a:has(> .publicationImg):focus {
 
 #about-intro p,
 .home-bio-formal p,
+.blog-post > p,
 .abstract-box {
     text-align: justify;
     text-wrap: pretty;

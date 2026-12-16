@@ -2,22 +2,11 @@
 layout: post
 title: "Image Completion with Deep Learning in TensorFlow"
 tags: [Deep Learning]
+citation_key: amos2016image
 ---
 
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({
-  tex2jax: {inlineMath: [['$','$'], ['\\(','\\)']]}
-});
-</script>
-<script type="text/javascript" async
-  src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.1/MathJax.js?config=TeX-AMS_HTML">
-</script>
-
-<!-- <ul id="toc"></ul> -->
-
-<!-- --- -->
-
 ## Introduction
+{: .unnumbered }
 
 Content-aware fill is a powerful tool designers and photographers
 use to fill in unwanted or missing parts of images.
@@ -45,7 +34,7 @@ We'll approach image completion in three steps.
 
 1. [We'll first interpret images as being samples from a probability distribution](#step-1-interpreting-images-as-samples-from-a-probability-distribution).
 2. [This interpretation lets us learn how to generate fake images](#step-2-quickly-generating-fake-images).
-3. [Then we'll find the best fake image for completion](#step-3-using-fake-image-generation-for-image-completion).
+3. [Then we'll find the best fake image for completion](#step-3-finding-the-best-fake-image-for-image-completion).
 
 {% include image.html
    img="/data/2016-08-09/content-aware-1.jpg"
@@ -69,7 +58,8 @@ We'll approach image completion in three steps.
 
 ---
 
-## Step 1: Interpreting images as samples from a probability distribution
+## Interpreting images as samples from a probability distribution
+{: #step-1-interpreting-images-as-samples-from-a-probability-distribution }
 
 ### How would you fill in the missing information?
 
@@ -210,7 +200,8 @@ the value of one pixel depends on the values of other pixels in the image.
 Also, maximizing over a general PDF is an extremely difficult
 and often intractable non-convex optimization problem.
 
-## Step 2: Quickly generating fake images
+## Quickly generating fake images
+{: #step-2-quickly-generating-fake-images }
 
 ### Learning to generate new samples from an unknown probability distribution
 
@@ -779,7 +770,8 @@ tensorboard --logdir ./logs
    caption="TensorBoard visualization of DCGAN networks."
 %}
 
-## Step 3: Finding the best fake image for image completion
+## Finding the best fake image for image completion
+{: #step-3-finding-the-best-fake-image-for-image-completion }
 
 ### Image completion with DCGANs
 
@@ -1002,13 +994,14 @@ convert -delay 10 -loop 0 completed/*.png completion.gif
 %}
 
 ## Conclusion
+{: .unnumbered }
 
 Thanks for reading, we made it!
 In this blog post, we covered one method of completing images that:
 
 1. [Interprets images as being samples from a probability distribution](#step-1-interpreting-images-as-samples-from-a-probability-distribution).
 2. [Generates fake images](#step-2-quickly-generating-fake-images).
-3. [Finds the best fake image for completion](#step-3-using-fake-image-generation-for-image-completion).
+3. [Finds the best fake image for completion](#step-3-finding-the-best-fake-image-for-image-completion).
 
 My examples were on faces, but DCGANs can be trained on other
 types of images too.
@@ -1033,30 +1026,10 @@ or suggestions on this post. Thanks!
     This image is from the [improved GAN paper](https://arxiv.org/abs/1606.03498)."
 %}
 
-## Citation for this article/project
-
-Please consider citing this project in your
-publications if it helps your research.
-The following is a [BibTeX](http://www.bibtex.org/)
-and plaintext reference.
-The BibTeX entry requires the `url` LaTeX package.
-
-{% raw %}
-```
-@misc{amos2016image,
-    title        = {{Image Completion with Deep Learning in TensorFlow}},
-    author       = {Amos, Brandon},
-    howpublished = {\url{http://bamos.github.io/2016/08/09/deep-completion}},
-    note         = {Accessed: [Insert date here]}
-}
-
-Brandon Amos. Image Completion with Deep Learning in TensorFlow.
-http://bamos.github.io/2016/08/09/deep-completion.
-Accessed: [Insert date here]
-```
-{% endraw %}
+{% include cite-post.html %}
 
 ## Partial bibliography for further reading
+{: .unnumbered }
 + Raymond Yeh and Chen Chen et al.
   "[Semantic Image Inpainting with Perceptual and Contextual Losses](https://arxiv.org/abs/1607.07539):"
   Paper this post was based on.
@@ -1082,7 +1055,9 @@ Accessed: [Insert date here]
   "[Improved Techniques for Training GANs](https://arxiv.org/abs/1606.03498):"
   OpenAI's first paper. (Not discussed here.)
 
-## Bonus: Incomplete Thoughts on TensorFlow and Torch
+## Appendix A. Incomplete Thoughts on TensorFlow and Torch
+{: #bonus-incomplete-thoughts-on-tensorflow-and-torch .unnumbered }
+
 As a machine learning researcher, I mostly use numpy, Torch,
 and TensorFlow in my programs.
 [A few](https://vtechworks.lib.vt.edu/bitstream/handle/10919/49672/qnTOMS14.pdf)
