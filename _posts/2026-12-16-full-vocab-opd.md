@@ -135,7 +135,7 @@ Here's what our (relatively standard) system looks like for Beam:
 {% include image.html
    img="/data/2026-12-16-full-vocab-opd/infrastructure.png"
    url="/data/2026-12-16-full-vocab-opd/infrastructure.png"
-   caption="OPD at scale lives alongside distributed RL infrastructure."
+   caption="OPD implemented within distributed RL infrastructure."
 %}
 
 **Full-vocabulary** OPD refers to the fact that [equation](#eq-kl)
