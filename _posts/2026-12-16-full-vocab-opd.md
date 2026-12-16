@@ -73,7 +73,7 @@ With sufficiently many teachers, keeping all of their LM heads on the
 trainer can become a memory bottleneck.
 
 Some parts of this blog post come from my
-presentation on [post-training Beam](https://bamos.github.io/presentations/2026.beam.html).
+presentation on [post-training Beam](<https://bamos.github.io/presentations/2026.beam.html>){:target="_blank" rel="noopener noreferrer"}.
 
 ## Preliminaries and background
 {: .section-zero }
@@ -256,7 +256,7 @@ negligible.
 {% include citet.html key="mistralai2026mistral" name="Mistral Large 4" %}
 also uses a fused kernel for the backward pass.
 Vishal Padia has also reimplemented a version of this kernel
-in [this blog post](https://kyrieblunders.bearblog.dev/glint-mopd/).
+in [this blog post](<https://kyrieblunders.bearblog.dev/glint-mopd/>){:target="_blank" rel="noopener noreferrer"}.
 
 **Summing over the $N$ output positions** in [equation](#eq-opd).
 To predict the last token in the rollout, both models have to see all
@@ -292,7 +292,7 @@ per-token KL from the forward pass.
 
 ### The forward pass
 
-Here's pseudocode from [Algorithm 1 of Beam's technical report](https://arxiv.org/pdf/2611.26358v1#page=63).
+Here's pseudocode from [Algorithm 1 of Beam's technical report](<https://arxiv.org/pdf/2611.26358v1#page=63>){:target="_blank" rel="noopener noreferrer"}.
 For simplicity it omits details like logit softcapping.
 And be sure to implement this in a numerically stable way!
 See {% include citet.html key="amos2026numerical" %} 😉
