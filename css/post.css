@@ -42,6 +42,7 @@
 .blog-post h4 { margin: 24px 0 8px; }
 .blog-post .post-header + h2 { margin-top: 0; }
 .blog-post .title-reference { color: #5e6659; font-size: 16px; line-height: 1.4; }
+.blog-post .title-reference a { display: inline-block; }
 .blog-post .post-header time {
     display: block;
     color: #63715b;
