@@ -121,9 +121,31 @@ implementations for each setting, validated by property-based tests.
 </tr>
 
 
-<tr id="tr-zhang2026cultivating" >
+<tr id="tr-amos2026full" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
 3.
+</td>
+<td>
+
+<em><a href='https://bamos.github.io/2026/12/16/full-vocab-opd/' target='_blank'>Full-vocab OPD for free!</a> </em> &nbsp;<button type="button" class="pub-pill" aria-controls="abs_amos2026full" aria-expanded="false">abstract</button><br>
+<strong>Brandon&nbsp;Amos</strong><br>
+Blog 2026 <br>
+
+<div id="abs_amos2026full" class="abstract-box" data-nosnippet style="display: none" markdown="1">
+How can we compare a student's and teacher's predictions over the full vocabulary
+without sending billions of logits across the network or storing them all in GPU
+memory? In this post, I walk through how we did this for on-policy distillation
+(OPD) in Beam. We send the teacher's hidden states to the trainer and compute
+the reverse KL in blocks. I also explain why using the full vocabulary makes
+asynchronous OPD easier.
+</div>
+</td>
+</tr>
+
+
+<tr id="tr-zhang2026cultivating" >
+<td align='right' style='padding-left:0;padding-right:0;'>
+4.
 </td>
 <td>
 
@@ -140,7 +162,7 @@ How can large language models (LLMs) serve users with varying preferences that m
 
 <tr id="tr-chang2026surprisingdifficultysearchmodelbased" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-4.
+5.
 </td>
 <td>
 
@@ -157,7 +179,7 @@ This paper investigates search in model-based reinforcement learning (RL). Conve
 
 <tr id="tr-paulus2025safetyalignmentlmsnoncooperative" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-5.
+6.
 </td>
 <td>
 
@@ -194,7 +216,7 @@ probe arbitrary target models.
 
 <tr id="tr-zhao2025fullyfirstorderlayerdifferentiable" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-6.
+7.
 </td>
 <td>
 
@@ -211,7 +233,7 @@ Differentiable optimization layers enable learning systems to make decisions by 
 
 <tr id="tr-silvestri2026score" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-7.
+8.
 </td>
 <td>
 
@@ -228,7 +250,7 @@ Many real-world optimization problems contain parameters that are unknown before
 
 <tr id="tr-kraiczy2026social" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-8.
+9.
 </td>
 <td>
 
@@ -248,7 +270,7 @@ Users increasingly turn to AI systems for normative assistance—guidance on wha
 
 <tr id="tr-zheng2024onlineintrinsicrewardsdecision" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-9.
+10.
 </td>
 <td>
 
@@ -297,7 +319,7 @@ external datasets nor source code.
 
 <tr id="tr-paulus2024advprompter" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-10.
+11.
 </td>
 <td>
 
@@ -316,7 +338,7 @@ We train the AdvPrompter using a novel algorithm that does not require access to
 
 <tr id="tr-haviv2024wasserstein" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-11.
+12.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2411.00698' target='_blank'><img src="images/publications/haviv2024wasserstein.png" alt="Read Wasserstein Flow Matching: Generative modeling over families of distributions" class="publicationImg" /></a>
@@ -358,7 +380,7 @@ datasets.
 
 <tr id="tr-havens2025adjointsamplinghighlyscalable" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-12.
+13.
 </td>
 <td>
 
@@ -375,7 +397,7 @@ We introduce Adjoint Sampling, a highly scalable and efficient algorithm for lea
 
 <tr id="tr-phan2024exactbytelevelprobabilitiestokenized" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-13.
+14.
 </td>
 <td>
 
@@ -392,7 +414,7 @@ Tokenization is associated with many poorly understood shortcomings in language 
 
 <tr id="tr-atanackovic2024meta" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-14.
+15.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2408.14608' target='_blank'><img src="images/publications/atanackovic2024meta.png" alt="Read Meta Flow Matching: Integrating Vector Fields on the Wasserstein Manifold" class="publicationImg" /></a>
@@ -409,7 +431,7 @@ Numerous biological and physical processes can be modeled as systems of interact
 
 <tr id="tr-zhu2025advprefixobjectivenuancedllm" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-15.
+16.
 </td>
 <td>
 
@@ -448,7 +470,7 @@ nuanced jailbreaks.
 
 <tr id="tr-press2025algotune" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-16.
+17.
 </td>
 <td>
 
@@ -489,7 +511,7 @@ solving beyond state-of-the-art human performance.
 
 <tr id="tr-lee2025banelexplorationposteriorsgenerative" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-17.
+18.
 </td>
 <td>
 
@@ -509,7 +531,7 @@ Today's generative models thrive with large amounts of supervised data and infor
 
 <tr id="tr-pooladian2024neural" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-18.
+19.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2406.00288' target='_blank'><img src="images/publications/pooladian2024neural.png" alt="Read Neural Optimal Transport with Lagrangian Costs" class="publicationImg" /></a>
@@ -526,7 +548,7 @@ We investigate the optimal transport problem between probability measures when t
 
 <tr id="tr-sambharya2024learning" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-19.
+20.
 </td>
 <td>
 
@@ -544,7 +566,7 @@ We introduce a machine-learning framework to warm-start fixed-point optimization
 
 <tr id="tr-lotfi2024unlocking" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-20.
+21.
 </td>
 <td>
 
@@ -586,7 +608,7 @@ high-quality text.
 
 <tr id="tr-domingoenrich2024stochastic" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-21.
+22.
 </td>
 <td>
 
@@ -603,7 +625,7 @@ Stochastic optimal control, which has the goal of driving the behavior of noisy 
 
 <tr id="tr-ju2024to" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-22.
+23.
 </td>
 <td>
 
@@ -623,7 +645,7 @@ Travel planning is a challenging and time-consuming task that aims to find an it
 
 <tr id="tr-amos2023tutorial" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-23.
+24.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2202.00665' target='_blank'><img src="images/publications/amos2023tutorial.png" alt="Read Tutorial on amortized optimization" class="publicationImg" /></a>
@@ -655,7 +677,7 @@ transport, and deep equilibrium networks.
 
 <tr id="tr-amos2023amortizing" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-24.
+25.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2210.12153' target='_blank'><img src="images/publications/amos2023amortizing.png" alt="Read On amortizing convex conjugates for optimal transport" class="publicationImg" /></a>
@@ -686,7 +708,7 @@ flows considered in the literature.
 
 <tr id="tr-sambharya2023l2a" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-25.
+26.
 </td>
 <td>
 
@@ -727,7 +749,7 @@ high-quality solutions.
 
 <tr id="tr-amos2023meta" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-26.
+27.
 </td>
 <td>
 
@@ -758,7 +780,7 @@ and continuous transport settings between images, spherical data, and color pale
 
 <tr id="tr-pooladian2023multisample" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-27.
+28.
 </td>
 <td>
 
@@ -797,7 +819,7 @@ sets, and lead to better low-cost sample generation.
 
 <tr id="tr-zheng2023semi" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-28.
+29.
 </td>
 <td>
 
@@ -842,7 +864,7 @@ datasets.
 
 <tr id="tr-bansal2023taskmet" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-29.
+30.
 </td>
 <td>
 
@@ -876,7 +898,7 @@ distracting states.
 
 <tr id="tr-zharmagambetov2023landscape" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-30.
+31.
 </td>
 <td>
 
@@ -918,7 +940,7 @@ computationally expensive high-dimensional problems.
 
 <tr id="tr-retchin2023koopman" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-31.
+32.
 </td>
 <td>
 
@@ -951,7 +973,7 @@ after training.
 
 <tr id="tr-fickinger2021crossdomain" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-32.
+33.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2110.03684' target='_blank'><img src="images/publications/fickinger2021crossdomain.png" alt="Read Cross-Domain Imitation Learning via Optimal Transport" class="publicationImg" /></a>
@@ -986,7 +1008,7 @@ state-action space.
 
 <tr id="tr-benhamu2022matching" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-33.
+34.
 </td>
 <td>
 
@@ -1027,7 +1049,7 @@ manifolds.
 
 <tr id="tr-chen2022semi" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-34.
+35.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2203.06832' target='_blank'><img src="images/publications/chen2022semi.png" alt="Read Semi-Discrete Normalizing Flows through Differentiable Tessellation" class="publicationImg" /></a>
@@ -1070,7 +1092,7 @@ to a baseline model.
 
 <tr id="tr-pineda2022theseus" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-35.
+36.
 </td>
 <td>
 
@@ -1105,7 +1127,7 @@ incorporated.
 
 <tr id="tr-vinitsky2022nocturne" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-36.
+37.
 </td>
 <td>
 
@@ -1148,7 +1170,7 @@ trajectories.
 
 <tr id="tr-amos2021modelbased" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-37.
+38.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2008.12775' target='_blank'><img src="images/publications/amos2021modelbased.png" alt="Read On the model-based stochastic value gradient for continuous reinforcement learning" class="publicationImg" /></a>
@@ -1192,7 +1214,7 @@ an ensemble.
 
 <tr id="tr-cohen2021riemannian" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-38.
+39.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2106.10272' target='_blank'><img src="images/publications/cohen2021riemannian.png" alt="Read Riemannian Convex Potential Maps" class="publicationImg" /></a>
@@ -1220,7 +1242,7 @@ model standard distributions on spheres, and tori, on synthetic and geological d
 
 <tr id="tr-paulus2021comboptnet" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-39.
+40.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2105.02343' target='_blank'><img src="images/publications/paulus2021comboptnet.png" alt="Read CombOptNet: Fit the Right NP-Hard Problem by Learning Integer Programming Constraints" class="publicationImg" /></a>
@@ -1254,7 +1276,7 @@ vision keypoint matching benchmark.
 
 <tr id="tr-fickinger2021scalable" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-40.
+41.
 </td>
 <td>
 
@@ -1285,7 +1307,7 @@ tabular search in the Atari game Ms. Pacman.
 
 <tr id="tr-cohen2020aligning" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-41.
+42.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2006.12648' target='_blank'><img src="images/publications/cohen2020aligning.png" alt="Read Aligning Time Series on Incomparable Spaces" class="publicationImg" /></a>
@@ -1319,7 +1341,7 @@ imitation learning.
 
 <tr id="tr-chen2021learning" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-42.
+43.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2011.03902' target='_blank'><img src="images/publications/chen2021learning.png" alt="Read Learning Neural Event Functions for Ordinary Differential Equations" class="publicationImg" /></a>
@@ -1348,7 +1370,7 @@ with applications in discrete control.
 
 <tr id="tr-chen2021neural" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-43.
+44.
 </td>
 <td>
 <a href='https://arxiv.org/abs/2011.04583' target='_blank'><img src="images/publications/chen2021neural.png" alt="Read Neural Spatio-Temporal Point Processes" class="publicationImg" /></a>
@@ -1378,7 +1400,7 @@ mobility, and neuroscience.
 
 <tr id="tr-yarats2021improving" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-44.
+45.
 </td>
 <td>
 
@@ -1416,7 +1438,7 @@ future research on image-based RL.
 
 <tr id="tr-venkataraman2021neural" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-45.
+46.
 </td>
 <td>
 
@@ -1446,7 +1468,7 @@ optimization problem expressible with CVXPY.
 
 <tr id="tr-cohen2021sliced" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-46.
+47.
 </td>
 <td>
 
@@ -1485,7 +1507,7 @@ multi-dynamics reinforcement learning problems.
 
 <tr id="tr-richterpowell2021input" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-47.
+48.
 </td>
 <td>
 
@@ -1518,7 +1540,7 @@ from Riemannian geometry.
 
 <tr id="tr-cohen2021imitation" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-48.
+49.
 </td>
 <td>
 
@@ -1552,7 +1574,7 @@ our methods and expert demonstrations.
 
 <tr id="tr-pineda2021mbrl" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-49.
+50.
 </td>
 <td>
 
@@ -1584,7 +1606,7 @@ deploying state-of-the-art algorithms.
 
 <tr id="tr-amos2020differentiable" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-50.
+51.
 </td>
 <td>
 
@@ -1616,7 +1638,7 @@ towards combining model-based and model-free RL.
 
 <tr id="tr-lambert2020objective" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-51.
+52.
 </td>
 <td>
 
@@ -1633,7 +1655,7 @@ Model-based reinforcement learning (MBRL) has been shown to be a powerful framew
 
 <tr id="tr-amos2020QNSTOP" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-52.
+53.
 </td>
 <td>
 
@@ -1658,7 +1680,7 @@ biology problems is given.
 
 <tr id="tr-sercu2020neural" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-53.
+54.
 </td>
 <td>
 <a href='https://www.biorxiv.org/content/10.1101/2021.04.08.439084v1.abstract' target='_blank'><img src="images/publications/sercu2020neural.png" alt="Read Neural Potts Model" class="publicationImg" /></a>
@@ -1689,7 +1711,7 @@ database with broad coverage of protein sequences.
 
 <tr id="tr-lou2020riemannian" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-54.
+55.
 </td>
 <td>
 <a href='https://drive.google.com/file/d/1Ewro0Ne1tvK15nHyYopY4wZ59QTVB-1c/view' target='_blank'><img src="images/publications/lou2020riemannian.png" alt="Read Deep Riemannian Manifold Learning" class="publicationImg" /></a>
@@ -1716,7 +1738,7 @@ in graph embedding tasks.
 
 <tr id="tr-amos2019differentiable" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-55.
+56.
 </td>
 <td>
 
@@ -1746,7 +1768,7 @@ enables rapid prototyping of the approaches in this thesis.
 
 <tr id="tr-amos2019differentiable3" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-56.
+57.
 </td>
 <td>
 
@@ -1763,7 +1785,7 @@ Recent work has shown how to embed differentiable optimization problems (that is
 
 <tr id="tr-amos2019limited" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-57.
+58.
 </td>
 <td>
 <a href='https://arxiv.org/abs/1906.08707' target='_blank'><img src="images/publications/amos2019limited.png" alt="Read The Limited Multi-Label Projection Layer" class="publicationImg" /></a>
@@ -1791,7 +1813,7 @@ classification.
 
 <tr id="tr-grefenstette2019generalized" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-58.
+59.
 </td>
 <td>
 
@@ -1825,7 +1847,7 @@ facilitate.
 
 <tr id="tr-amos2018learning" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-59.
+60.
 </td>
 <td>
 <a href='https://arxiv.org/abs/1804.06318' target='_blank'><img src="images/publications/amos2018learning.png" alt="Read Learning Awareness Models" class="publicationImg" /></a>
@@ -1864,7 +1886,7 @@ are available <a href="https://goo.gl/mZuqAV">here</a>.
 
 <tr id="tr-amos2018end" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-60.
+61.
 </td>
 <td>
 
@@ -1881,7 +1903,7 @@ In this paper we present foundations for using model predictive control (MPC) as
 
 <tr id="tr-brown2018depth" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-61.
+62.
 </td>
 <td>
 
@@ -1898,7 +1920,7 @@ A fundamental challenge in imperfect-information games is that states do not hav
 
 <tr id="tr-wang2018enabling" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-62.
+63.
 </td>
 <td>
 
@@ -1932,7 +1954,7 @@ video streams and analytics services.
 
 <tr id="tr-amos2017optnet" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-63.
+64.
 </td>
 <td>
 
@@ -1968,7 +1990,7 @@ constraints better than other neural architectures.
 
 <tr id="tr-amos2017input" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-64.
+65.
 </td>
 <td>
 
@@ -2000,7 +2022,7 @@ improvement over the existing state of the art in many cases.
 
 <tr id="tr-donti2017task" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-65.
+66.
 </td>
 <td>
 
@@ -2029,7 +2051,7 @@ approach and a purely black-box policy optimization approach.
 
 <tr id="tr-chen2017quasi" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-66.
+67.
 </td>
 <td>
 
@@ -2068,7 +2090,7 @@ stochastic model.
 
 <tr id="tr-ha2017you" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-67.
+68.
 </td>
 <td>
 
@@ -2096,7 +2118,7 @@ than live migration at those bandwidths.
 
 <tr id="tr-chen2017empirical" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-68.
+69.
 </td>
 <td>
 
@@ -2124,7 +2146,7 @@ computing is crucial to meeting these targets.
 
 <tr id="tr-wang2017scalable" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-69.
+70.
 </td>
 <td>
 
@@ -2151,7 +2173,7 @@ retrospective policy exceptions. Finally, we present a scalable, privacy-aware a
 
 <tr id="tr-amos2016openface" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-70.
+71.
 </td>
 <td>
 
@@ -2181,7 +2203,7 @@ the Apache 2.0 license. It is available at:
 
 <tr id="tr-amos2016deepcompletion" class="publication-highlight">
 <td align='right' style='padding-left:0;padding-right:0;'>
-71.
+72.
 </td>
 <td>
 
@@ -2198,7 +2220,7 @@ Content-aware fill is a powerful tool designers and photographers use to fill in
 
 <tr id="tr-zhao2016collapsed" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-72.
+73.
 </td>
 <td>
 
@@ -2228,7 +2250,7 @@ with a maximum likelihood based approach.
 
 <tr id="tr-hu2016quantifying" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-73.
+74.
 </td>
 <td>
 
@@ -2252,7 +2274,7 @@ for highly interactive mobile applications.
 
 <tr id="tr-davies2016privacy" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-74.
+75.
 </td>
 <td>
 
@@ -2286,7 +2308,7 @@ and organizational boundaries of trust and responsibility.
 
 <tr id="tr-satyanarayanan2015edge" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-75.
+76.
 </td>
 <td>
 
@@ -2312,7 +2334,7 @@ is part of a special issue on smart spaces.
 
 <tr id="tr-turner2015bad" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-76.
+77.
 </td>
 <td>
 
@@ -2337,7 +2359,7 @@ manufacturing security topics.
 
 <tr id="tr-chen2015early" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-77.
+78.
 </td>
 <td>
 
@@ -2363,7 +2385,7 @@ simplify the creation of similar applications.
 
 <tr id="tr-hu2014case" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-78.
+79.
 </td>
 <td>
 
@@ -2385,7 +2407,7 @@ demand, with little loss of application-level fidelity
 
 <tr id="tr-gao2015cloudlets" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-79.
+80.
 </td>
 <td>
 
@@ -2411,7 +2433,7 @@ consumption in a mobile device by up to 42% compared to cloud offload.
 
 <tr id="tr-ha2015adaptive" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-80.
+81.
 </td>
 <td>
 
@@ -2437,7 +2459,7 @@ changing network conditions and processing capacity
 
 <tr id="tr-andrew2014global" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-81.
+82.
 </td>
 <td>
 
@@ -2465,7 +2487,7 @@ compared.
 
 <tr id="tr-amos2013applying" >
 <td align='right' style='padding-left:0;padding-right:0;'>
-82.
+83.
 </td>
 <td>
 
@@ -2493,16 +2515,37 @@ malware machine learning classifiers.
 <section id="code" class="home-section" markdown="1">
 
 <h2 id="-code"><i class="fa fa-chevron-right" style="font-size: 0.9em;"></i> Code</h2>
-40k+ GitHub stars across all repositories.
+40.2k+ GitHub stars across all repositories.
 
 <hr>
 
 <ol>
 <li>
+    <span class='cvdate'>2026</span>
+    <a href="https://github.com/facebookresearch/advgame">facebookresearch/advgame</a>
+    <span style="white-space: nowrap">
+    | <i class="fa fas fa-star"></i>&nbsp;22
+    </span>
+ <span style='color: gray;'>| <em>LM safety alignment via non-cooperative games</em></span></li>
+<li>
+    <span class='cvdate'>2026</span>
+    <a href="https://github.com/GT-KOALA/FFOLayer">GT-KOALA/FFOLayer</a>
+    <span style="white-space: nowrap">
+    | <i class="fa fas fa-star"></i>&nbsp;43
+    </span>
+ <span style='color: gray;'>| <em>Fully first-order differentiable optimization</em></span></li>
+<li>
+    <span class='cvdate'>2026</span>
+    <a href="https://github.com/facebookresearch/MRSQ">facebookresearch/MRSQ</a>
+    <span style="white-space: nowrap">
+    | <i class="fa fas fa-star"></i>&nbsp;17
+    </span>
+ <span style='color: gray;'>| <em>Action selection with search in model-based RL</em></span></li>
+<li>
     <span class='cvdate'>2025</span>
     <a href="https://github.com/oripress/AlgoTune">oripress/AlgoTune</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;121
+    | <i class="fa fas fa-star"></i>&nbsp;123
     </span>
 </li>
 <li>
@@ -2551,14 +2594,14 @@ malware machine learning classifiers.
     <span class='cvdate'>2024</span>
     <a href="https://github.com/kuleshov/cornell-cs5785-2024-applied-ml">kuleshov/cornell-cs5785-2024-applied-ml</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;539
+    | <i class="fa fas fa-star"></i>&nbsp;538
     </span>
  <span style='color: gray;'>| <em>Slides for our applied ML course</em></span></li>
 <li>
     <span class='cvdate'>2023</span>
     <a href="https://github.com/facebookresearch/amortized-optimization-tutorial">facebookresearch/amortized-optimization-tutorial</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;268
+    | <i class="fa fas fa-star"></i>&nbsp;270
     </span>
 </li>
 <li>
@@ -2572,7 +2615,7 @@ malware machine learning classifiers.
     <span class='cvdate'>2023</span>
     <a href="https://github.com/facebookresearch/w2ot">facebookresearch/w2ot</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;46
+    | <i class="fa fas fa-star"></i>&nbsp;45
     </span>
  <span style='color: gray;'>| <em>Wasserstein-2 optimal transport</em></span></li>
 <li>
@@ -2593,14 +2636,14 @@ malware machine learning classifiers.
     <span class='cvdate'>2022</span>
     <a href="https://github.com/facebookresearch/meta-ot">facebookresearch/meta-ot</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;108
+    | <i class="fa fas fa-star"></i>&nbsp;107
     </span>
 </li>
 <li>
     <span class='cvdate'>2022</span>
     <a href="https://github.com/bamos/presentations">bamos/presentations</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;140
+    | <i class="fa fas fa-star"></i>&nbsp;165
     </span>
 </li>
 <li>
@@ -2677,7 +2720,7 @@ malware machine learning classifiers.
     <span class='cvdate'>2020</span>
     <a href="https://github.com/facebookresearch/dcem">facebookresearch/dcem</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;124
+    | <i class="fa fas fa-star"></i>&nbsp;125
     </span>
  <span style='color: gray;'>| <em>The Differentiable Cross-Entropy Method</em></span></li>
 <li>
@@ -2691,7 +2734,7 @@ malware machine learning classifiers.
     <span class='cvdate'>2019</span>
     <a href="https://github.com/bamos/thesis">bamos/thesis</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;351
+    | <i class="fa fas fa-star"></i>&nbsp;350
     </span>
  <span style='color: gray;'>| <em>Ph.D. Thesis LaTeX source code</em></span></li>
 <li>
@@ -2719,28 +2762,28 @@ malware machine learning classifiers.
     <span class='cvdate'>2018</span>
     <a href="https://github.com/locuslab/differentiable-mpc">locuslab/differentiable-mpc</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;342
+    | <i class="fa fas fa-star"></i>&nbsp;344
     </span>
 </li>
 <li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/locuslab/icnn">locuslab/icnn</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;318
+    | <i class="fa fas fa-star"></i>&nbsp;314
     </span>
  <span style='color: gray;'>| <em>Input Convex Neural Network experiments</em></span></li>
 <li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/locuslab/optnet">locuslab/optnet</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;597
+    | <i class="fa fas fa-star"></i>&nbsp;599
     </span>
 </li>
 <li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/locuslab/qpth">locuslab/qpth</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;807
+    | <i class="fa fas fa-star"></i>&nbsp;810
     </span>
  <span style='color: gray;'>| <em>Differentiable PyTorch QP solver</em></span></li>
 <li>
@@ -2754,14 +2797,14 @@ malware machine learning classifiers.
     <span class='cvdate'>2017</span>
     <a href="https://github.com/bamos/block">bamos/block</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;307
+    | <i class="fa fas fa-star"></i>&nbsp;308
     </span>
  <span style='color: gray;'>| <em>Intelligent block matrix constructions</em></span></li>
 <li>
     <span class='cvdate'>2017</span>
     <a href="https://github.com/bamos/setGPU">bamos/setGPU</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;112
+    | <i class="fa fas fa-star"></i>&nbsp;114
     </span>
  <span style='color: gray;'>| <em>Automatically use the least-loaded GPU</em></span></li>
 <li>
@@ -2817,35 +2860,35 @@ malware machine learning classifiers.
     <span class='cvdate'>2014</span>
     <a href="https://github.com/bamos/beamer-snippets">bamos/beamer-snippets</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;112
+    | <i class="fa fas fa-star"></i>&nbsp;113
     </span>
 </li>
 <li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/latex-templates">bamos/latex-templates</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;364
+    | <i class="fa fas fa-star"></i>&nbsp;365
     </span>
 </li>
 <li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/cparse/cparse">cparse/cparse</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;367
+    | <i class="fa fas fa-star"></i>&nbsp;368
     </span>
  <span style='color: gray;'>| <em>C++ expression parser using Dijkstra's shunting-yard algorithm</em></span></li>
 <li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/cv">bamos/cv</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;420
+    | <i class="fa fas fa-star"></i>&nbsp;422
     </span>
  <span style='color: gray;'>| <em>Source for this CV: creates LaTeX/Markdown from YAML/BibTeX</em></span></li>
 <li>
     <span class='cvdate'>2013</span>
     <a href="https://github.com/bamos/parsec-benchmark">bamos/parsec-benchmark</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;135
+    | <i class="fa fas fa-star"></i>&nbsp;136
     </span>
  <span style='color: gray;'>| <em>PARSEC benchmark support for Arch Linux</em></span></li>
 <li>
@@ -2866,7 +2909,7 @@ malware machine learning classifiers.
     <span class='cvdate'>2012</span>
     <a href="https://github.com/bamos/dotfiles">bamos/dotfiles</a>
     <span style="white-space: nowrap">
-    | <i class="fa fas fa-star"></i>&nbsp;239
+    | <i class="fa fas fa-star"></i>&nbsp;245
     </span>
  <span style='color: gray;'>| <em><i class="fa fas fa-heart"></i> Linux, xmonad, emacs, vim, zsh, tmux</em></span></li>
 </ol>
@@ -2882,4 +2925,4 @@ malware machine learning classifiers.
 
 </div>
 
-<p id="last-updated" style="font-size: 0.85em; color: #999;">Last updated on November 29, 2026.</p>
+<p id="last-updated" style="font-size: 0.85em; color: #999;">Last updated on December 16, 2026.</p>
