@@ -103,7 +103,7 @@ open-weight models on the Pareto frontier.
 
 <em><a href='https://arxiv.org/abs/2611.18511' target='_blank'>On numerical issues of divergences between nearly equal distributions</a> </em> &nbsp;<button type="button" class="pub-pill" aria-controls="abs_amos2026numerical" aria-expanded="false">abstract</button><br>
 <strong>Brandon&nbsp;Amos</strong><br>
-2026 <br>
+arXiv 2026 <br>
 
 <div id="abs_amos2026numerical" class="abstract-box" data-nosnippet style="display: none" markdown="1">
 Barron et al. (2026) recently identified numerical issues in the softmax and soft
@@ -127,18 +127,11 @@ implementations for each setting, validated by property-based tests.
 </td>
 <td>
 
-<em><a href='https://bamos.github.io/2026/12/16/full-vocab-opd/' target='_blank'>Full-vocab OPD for free!</a> </em> &nbsp;<button type="button" class="pub-pill" aria-controls="abs_amos2026full" aria-expanded="false">abstract</button><br>
+<em><a href='https://bamos.github.io/2026/12/16/full-vocab-opd/' target='_blank'>Full-vocab OPD for free!</a> </em> <br>
 <strong>Brandon&nbsp;Amos</strong><br>
-Blog 2026 <br>
+Blog Post 2026 <br>
 
-<div id="abs_amos2026full" class="abstract-box" data-nosnippet style="display: none" markdown="1">
-How can we compare a student's and teacher's predictions over the full vocabulary
-without sending billions of logits across the network or storing them all in GPU
-memory? In this post, I walk through how we did this for on-policy distillation
-(OPD) in Beam. We send the teacher's hidden states to the trainer and compute
-the reverse KL in blocks. I also explain why using the full vocabulary makes
-asynchronous OPD easier.
-</div>
+
 </td>
 </tr>
 
