@@ -160,7 +160,7 @@
     color: #63715b;
 }
 .blog-post .katex { font-size: 1.05em; color: #4a5046; }
-.blog-post .equation { scroll-margin-top: 96px; }
+.blog-post .equation, .blog-post .image-wrapper[id] { scroll-margin-top: 96px; }
 .blog-post .katex-display { overflow-x: auto; overflow-y: hidden; padding: 6px 0; }
 @media (max-width: 410px) {
     /* Leave a gutter for KaTeX's right-aligned equation numbers. */

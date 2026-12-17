@@ -55,7 +55,7 @@ The slivers in this diagram show how fast the full-vocabulary portions are
 in comparison to the longer-running inference, teacher annotation,
 and trainer step times:
 
-{: .figure-intro }
+{: #fig-opd-timeline .figure-intro }
 
 {% include image.html
    img="/data/2026-12-16-full-vocab-opd/hidden-state-transport-and-kl.png"
@@ -104,6 +104,11 @@ Given a prompt $x\sim\mathcal D$, the flow is roughly:
 2. compute the teacher's next-token log-probabilities $\log p_T(\cdot\mid c_t)$ on each prefix $c_t=(x,y_{<t})$
 3. compute a divergence between $p_\theta(\cdot\mid c_t)$ and $p_T(\cdot\mid c_t)$
 
+From an inference perspective, step 1 is decode-heavy and step 2 is prefill-heavy
+since we can process the entire rollout with the teacher in parallel.
+That's why teacher annotation is so much faster than student generation
+in the example shown in [Figure 1](#fig-opd-timeline).
+
 We'll consider the reverse KL here. Other common choices include the forward KL
 and the generalized Jensen–Shannon divergence as done in {% include citet.html keys="agarwal2024on" %}.
 Everything in this post applies to those as well.
@@ -137,9 +142,9 @@ sequence-level reverse KL by the chain rule.
 We hold the sampled prefixes fixed when taking gradients.
 The KL is typically applied only over trainable tokens in a batch.
 
-If you're already doing distributed RL, you can reuse much of the
-infrastructure for OPD, including rollout generation, sandboxing,
-batching, and asynchronous weight synchronization.
+OPD can share many infrastructural components with a distributed RL system,
+including rollout generation, sandboxing, batching, and asynchronous weight
+synchronization.
 Here's what our (relatively standard) system looks like for Beam:
 
 {% include image.html
